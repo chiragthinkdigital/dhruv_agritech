@@ -1,26 +1,96 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f7faf1;
+  --foreground: #0b2a1d;
+  --primary: #1f5c2e;
+  --primary-dark: #174623;
+  --primary-soft: #eaf3ec;
+  --ink: #0b2a1d;
+  --deep: #0e3b2a;
+  --mid: #1e7a4f;
+  --lime: #c8f169;
+  --mint: #ddf5e4;
+  --cream: #f7faf1;
+  --brand-gradient: linear-gradient(110deg, #1e7a4f, #78b82a);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-primary-soft: var(--primary-soft);
+  --color-ink: var(--ink);
+  --color-deep: var(--deep);
+  --color-mid: var(--mid);
+  --color-lime: var(--lime);
+  --color-mint: var(--mint);
+  --color-cream: var(--cream);
+  --font-sans: var(--font-source-sans-3);
+  --font-heading: var(--font-lexend);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-source-sans-3), Arial, Helvetica, sans-serif;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-lexend), Arial, Helvetica, sans-serif;
+}
+
+.brand-gradient-text {
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+.marquee-track {
+  display: inline-flex;
+  gap: 2.5rem;
+  padding-left: 2.5rem;
+  animation: marquee-scroll 30s linear infinite;
+  will-change: transform;
+}
+@keyframes marquee-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .marquee-track {
+    animation: none;
+  }
 }
