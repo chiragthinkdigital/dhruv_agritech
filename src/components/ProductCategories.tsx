@@ -230,7 +230,7 @@ export default function ProductCategories() {
       <div
         className={
           desktopActive
-            ? "sticky top-0 flex h-screen items-center overflow-hidden"
+            ? "sticky top-0 flex min-h-screen items-center overflow-hidden"
             : ""
         }
       >

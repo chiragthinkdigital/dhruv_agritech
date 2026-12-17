@@ -1,13 +1,14 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const leftLinks = [
   { label: "Home", href: "/" },
   { label: "About", href: "#about" },
-  { label: "Products", href: "#products" },
+  { label: "Products", href: "/products" },
   { label: "News", href: "#news" },
 ];
 
@@ -18,10 +19,12 @@ const rightLinks = [
 ];
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [scrolled, setScrolled] = useState(() => pathname !== "/");
 
   useEffect(() => {
+    if (pathname !== "/") return;
     let raf = 0;
     const update = () => {
       raf = 0;
@@ -36,10 +39,12 @@ export default function Navbar() {
       window.removeEventListener("scroll", onScroll);
       if (raf) cancelAnimationFrame(raf);
     };
-  }, []);
+  }, [pathname]);
+
+  const isSolid = pathname !== "/" || scrolled;
 
   const linkClass = `whitespace-nowrap text-[13px] font-medium tracking-[0.16em] uppercase transition-colors ${
-    scrolled
+    isSolid
       ? "text-[var(--ink)]/80 hover:text-[var(--ink)]"
       : "text-white/90 hover:text-white"
   }`;
@@ -47,7 +52,7 @@ export default function Navbar() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-300 ${
-        scrolled
+        isSolid
           ? "bg-white/85 shadow-[0_1px_0_rgba(14,59,42,0.08)] backdrop-blur-md"
           : "bg-transparent"
       }`}
@@ -88,13 +93,13 @@ export default function Navbar() {
           className="ml-auto inline-flex h-10 w-10 flex-col items-center justify-center gap-1.5 justify-self-end md:hidden"
         >
           <span
-            className={`h-px w-6 transition-transform ${scrolled || open ? "bg-[var(--ink)]" : "bg-white"} ${open ? "translate-y-[7px] rotate-45" : ""}`}
+            className={`h-px w-6 transition-transform ${isSolid || open ? "bg-[var(--ink)]" : "bg-white"} ${open ? "translate-y-[7px] rotate-45" : ""}`}
           />
           <span
-            className={`h-px w-6 transition-opacity ${scrolled || open ? "bg-[var(--ink)]" : "bg-white"} ${open ? "opacity-0" : "opacity-100"}`}
+            className={`h-px w-6 transition-opacity ${isSolid || open ? "bg-[var(--ink)]" : "bg-white"} ${open ? "opacity-0" : "opacity-100"}`}
           />
           <span
-            className={`h-px w-6 transition-transform ${scrolled || open ? "bg-[var(--ink)]" : "bg-white"} ${open ? "-translate-y-[7px] -rotate-45" : ""}`}
+            className={`h-px w-6 transition-transform ${isSolid || open ? "bg-[var(--ink)]" : "bg-white"} ${open ? "-translate-y-[7px] -rotate-45" : ""}`}
           />
         </button>
       </nav>
@@ -102,7 +107,7 @@ export default function Navbar() {
       {open && (
         <div
           className={`border-t px-6 py-6 backdrop-blur-md md:hidden ${
-            scrolled
+            isSolid
               ? "border-[#0e3b2a]/10 bg-white/95"
               : "border-white/15 bg-[#132a18]/85"
           }`}
@@ -124,3 +129,4 @@ export default function Navbar() {
     </header>
   );
 }
+

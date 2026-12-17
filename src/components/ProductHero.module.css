@@ -1,0 +1,656 @@
+@font-face {
+  font-family: DhruvCampaign;
+  src: url("/fonts/nunito-latin.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+.dcp {
+  --gutter: clamp(20px, 3.8vw, 80px);
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: calc(100vh - var(--header-space, 89px));
+  height: calc(100svh - var(--header-space, 89px));
+  min-height: 280px;
+  overflow: clip;
+  background: #087a45;
+  color: var(--ink);
+  font: 500 16px/1.4 DhruvCampaign, Arial, sans-serif;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.dcp * {
+  box-sizing: border-box;
+}
+
+.dcp button,
+.dcp a {
+  font-family: inherit;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dcp button {
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.dcp a {
+  text-decoration: none;
+}
+
+.dcp :focus-visible,
+.dcp:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+.dcp-scene,
+.dcp-layer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.dcp-scene {
+  overflow: hidden;
+  background: var(--primary);
+  background-image: radial-gradient(
+    ellipse at 50% 36%,
+    var(--primary) 28%,
+    color-mix(in srgb, var(--primary) 52%, var(--secondary)) 100%
+  );
+}
+
+.dcp-scene[hidden] {
+  display: none;
+}
+
+.dcp-word {
+  display: grid;
+  place-items: center;
+  bottom: 13%;
+}
+
+.dcp-word span {
+  white-space: nowrap;
+  color: #fff;
+  font-size: min(
+    var(--word-fit),
+    18.375vw,
+    445px,
+    max(176.4px, calc((100vh - var(--header-space, 89px)) * 0.63))
+  );
+  font-size: min(
+    var(--word-fit),
+    18.375vw,
+    445px,
+    max(176.4px, calc((100svh - var(--header-space, 89px)) * 0.63))
+  );
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+
+.dcp-pack {
+  top: 15%;
+  height: 63%;
+  display: flex;
+  justify-content: center;
+}
+
+.dcp-pack img {
+  width: auto;
+  height: 100%;
+  max-width: 66%;
+  object-fit: contain;
+  display: block;
+}
+
+.dcp-shadow {
+  top: 76%;
+  height: 4%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.dcp-shadow i {
+  width: min(32%, 52vh);
+  height: 85%;
+  border-radius: 50%;
+  background: #19170c52;
+  filter: blur(12px);
+}
+
+.dcp-object {
+  inset: auto;
+  left: calc(var(--x) - var(--size) / 2);
+  top: var(--y);
+  width: var(--size);
+  aspect-ratio: 1;
+}
+
+.dcp-object img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  position: relative;
+  top: -50%;
+  rotate: var(--turn);
+  animation: dcp-float var(--period) ease-in-out var(--delay) infinite alternate;
+  animation-play-state: paused;
+}
+
+.dcp[data-animate="true"] .dcp-object img {
+  animation-play-state: running;
+}
+
+.dcp-object-6 {
+  left: 91%;
+  top: 15%;
+}
+
+.dcp-object-5 img,
+.dcp-object-6 img {
+  filter: blur(clamp(4px, 0.625vw, 12px));
+}
+
+@keyframes dcp-float {
+  0% {
+    transform: translateY(-7px) rotate(-3deg);
+  }
+  to {
+    transform: translateY(7px) rotate(3deg);
+  }
+}
+
+.dcp-top,
+.dcp-bottom {
+  position: absolute;
+  z-index: 3;
+  inset-inline: var(--gutter);
+  pointer-events: none;
+}
+
+.dcp-top {
+  top: clamp(16px, 3.5vh, 42px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+}
+
+.dcp-catalogue,
+.dcp-tabs,
+.dcp-circle,
+.dcp-cta {
+  pointer-events: auto;
+}
+
+.dcp .dcp-catalogue {
+  justify-self: start;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.dcp-tabs {
+  position: relative;
+  display: flex;
+  gap: clamp(14px, 2.65vw, 46px);
+  align-items: center;
+}
+
+.dcp-tabs button,
+.dcp-cta {
+  min-height: 44px;
+  text-transform: uppercase;
+  font-size: clamp(11px, 0.85vw, 14px);
+  font-weight: 850;
+  letter-spacing: 0.12em;
+}
+
+.dcp-tabs button {
+  position: relative;
+}
+
+.dcp-tabs:after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  width: var(--tab-width);
+  height: 2px;
+  background: currentColor;
+  transform: translate(var(--tab-left));
+  transition:
+    transform 0.6s cubic-bezier(0.65, 0, 0.35, 1),
+    width 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+  pointer-events: none;
+}
+
+.dcp .dcp-circle {
+  width: clamp(45px, 3.8vw, 64px);
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, currentColor 68%, transparent);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.dcp-circle svg {
+  width: clamp(18px, 1.6vw, 24px);
+  stroke-width: 1.7;
+}
+
+.dcp .dcp-pause {
+  justify-self: end;
+  width: 44px;
+  background: var(--surface);
+}
+
+.dcp-pause svg {
+  width: 15px;
+  fill: currentColor;
+}
+
+.dcp-bottom {
+  bottom: clamp(15px, 3.2vh, 40px);
+}
+
+.dcp-caption {
+  width: max-content;
+  max-width: 85%;
+  margin-bottom: clamp(9px, 1.6vh, 22px);
+}
+
+.dcp-index {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+}
+
+.dcp-index span {
+  font-weight: 500;
+}
+
+.dcp-caption h2,
+.dcp-caption p {
+  color: inherit;
+  font-family: inherit;
+}
+
+.dcp-caption h2 {
+  margin: 4px 0 2px;
+  font-size: clamp(26px, 2.45vw, 48px);
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+  font-weight: 800;
+}
+
+.dcp-caption p {
+  margin: 0;
+  font-size: clamp(14px, 1.12vw, 20px);
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.dcp-controls {
+  border-top: 1px solid color-mix(in srgb, currentColor 37%, transparent);
+  padding-top: clamp(9px, 1.6vh, 22px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dcp .dcp-cta {
+  display: inline-flex;
+  text-align: center;
+  line-height: 1.2;
+  max-width: calc(100% - 112px);
+  overflow-wrap: anywhere;
+  gap: 13px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 100px;
+  background: #fff;
+  color: #173f29;
+  padding: 0 25px;
+  height: clamp(44px, 3.6vw, 58px);
+}
+
+.dcp .dcp-cta:disabled {
+  color: #514938;
+  background: #f3e6ce;
+  cursor: not-allowed;
+}
+
+@media (hover: hover) {
+  .dcp-circle:hover,
+  .dcp-tabs button:hover {
+    background: color-mix(in srgb, currentColor 8%, transparent);
+  }
+
+  .dcp a.dcp-cta:hover {
+    background: #eff5e9;
+  }
+}
+
+@keyframes dcp-enter {
+  0% {
+    transform: translate3d(var(--enter), 0, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes dcp-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.dcp[data-opening="true"] .dcp-layer {
+  animation: dcp-enter 0.9s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+}
+
+.dcp-word {
+  --enter: 2vw;
+}
+
+.dcp-pack {
+  --enter: 15vw;
+}
+
+.dcp-shadow {
+  --enter: 30vw;
+}
+
+.dcp-object {
+  --enter: 55vw;
+}
+
+.dcp-object-5,
+.dcp-object-6 {
+  --enter: 75vw;
+}
+
+.dcp[data-opening="true"] :is(.dcp-top, .dcp-bottom) {
+  animation: dcp-rise 0.9s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .dcp-pack {
+    top: 23%;
+    height: 48%;
+  }
+
+  .dcp-shadow {
+    top: 69%;
+  }
+
+  .dcp-word {
+    bottom: 5%;
+  }
+
+  .dcp-object-0 {
+    top: 24%;
+  }
+
+  .dcp-object-1 {
+    top: 28%;
+  }
+
+  .dcp-object-4 {
+    top: 70%;
+    left: 75%;
+  }
+
+  .dcp-object-2 {
+    left: 4%;
+  }
+
+  .dcp-object-3 {
+    left: 83%;
+  }
+}
+
+@media (max-width: 600px) {
+  .dcp {
+    --gutter: 18px;
+    --header-space: 77px;
+  }
+
+  .dcp-top {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 7px;
+    top: 13px;
+  }
+
+  .dcp .dcp-catalogue {
+    font-size: 13px;
+  }
+
+  .dcp-pause {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .dcp-tabs {
+    grid-column: 1/-1;
+    grid-row: 2;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .dcp-tabs button {
+    font-size: 10px;
+    letter-spacing: 0.075em;
+    padding: 0 3px;
+  }
+
+  .dcp-pack {
+    height: 43%;
+    top: 27%;
+  }
+
+  .dcp-word {
+    --enter: 40vw;
+    bottom: 4%;
+  }
+
+  .dcp-word span {
+    font-size: min(
+      var(--word-fit-mobile),
+      445px,
+      max(176.4px, calc((100vh - var(--header-space, 77px)) * 0.63))
+    );
+    font-size: min(
+      var(--word-fit-mobile),
+      445px,
+      max(176.4px, calc((100svh - var(--header-space, 77px)) * 0.63))
+    );
+  }
+
+  .dcp-shadow {
+    top: 68.8%;
+  }
+
+  .dcp-shadow i {
+    width: 56%;
+    filter: blur(8px);
+  }
+
+  .dcp-object {
+    width: calc(var(--size) * 1.04);
+  }
+
+  .dcp-object-0 {
+    top: 24%;
+    left: 10%;
+  }
+
+  .dcp-object-1 {
+    top: 28%;
+    left: 80%;
+  }
+
+  .dcp-object-2 {
+    left: 1%;
+  }
+
+  .dcp-object-3 {
+    left: 88%;
+  }
+
+  .dcp-object-4 {
+    left: 76%;
+    top: 71%;
+  }
+
+  .dcp-object-5 {
+    left: -11%;
+    top: 63%;
+  }
+
+  .dcp-object-6 {
+    left: 94%;
+    top: 30%;
+  }
+
+  .dcp-caption {
+    max-width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .dcp-caption h2 {
+    font-size: 26px;
+  }
+
+  .dcp-caption p {
+    font-size: 14px;
+  }
+
+  .dcp-bottom {
+    bottom: max(14px, env(safe-area-inset-bottom));
+  }
+
+  .dcp-index {
+    font-size: 11px;
+  }
+
+  .dcp .dcp-cta {
+    font-size: 10.5px;
+    padding-inline: 12px;
+    gap: 7px;
+  }
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+  .dcp-top {
+    top: 7px;
+  }
+
+  .dcp .dcp-catalogue {
+    font-size: 12px;
+  }
+
+  .dcp-pack {
+    top: 18%;
+    height: 54%;
+  }
+
+  .dcp-shadow {
+    top: 70%;
+  }
+
+  .dcp-object-0,
+  .dcp-object-1 {
+    top: 31%;
+  }
+
+  .dcp-object-4 {
+    top: 65%;
+  }
+
+  .dcp-word {
+    bottom: 10%;
+  }
+
+  .dcp-bottom {
+    bottom: 7px;
+  }
+
+  .dcp-caption {
+    margin-bottom: 4px;
+  }
+
+  .dcp-caption h2 {
+    font-size: 21px;
+    margin: 0;
+  }
+
+  .dcp-caption p {
+    font-size: 12px;
+  }
+
+  .dcp-index {
+    font-size: 10px;
+  }
+
+  .dcp-controls {
+    padding-top: 4px;
+  }
+
+  .dcp-object-5 {
+    top: 53%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dcp *,
+  .dcp *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.dcp .dcp-controls svg,
+.dcp .dcp-catalogue svg {
+  flex-shrink: 0;
+}
+
+.dcp .dcp-tabs button {
+  min-width: 44px;
+}
+
+.dcp .dcp-cta:disabled {
+  opacity: 1;
+}
