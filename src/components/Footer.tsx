@@ -100,7 +100,7 @@ function LinkList({
 
 export default function Footer() {
   return (
-    <footer id="contact-details" className="relative overflow-hidden bg-white px-6 pt-16 pb-10 md:px-10 md:pt-20">
+    <footer id="contact-details" className="relative overflow-hidden bg-white px-6 pt-20 pb-16 md:px-10 md:pt-28 md:pb-24">
       <div className="absolute inset-x-0 bottom-0 top-1/2">
         <Image
           src="/images/footerbg.jpg"

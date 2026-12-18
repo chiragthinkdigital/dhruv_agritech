@@ -57,26 +57,11 @@ export default function ExpandingPanel() {
             width: "56vw",
             height: "60vh",
             borderRadius: "48px",
-            background:
-              "linear-gradient(135deg, #0E3B2A 0%, #1E7A4F 55%, #8FD16A 120%)",
+            backgroundImage: "url('/images/soilsection.jpg')",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
           }}
         >
-          <svg
-            viewBox="0 0 800 500"
-            preserveAspectRatio="xMidYMid slice"
-            fill="none"
-            stroke="#C8F169"
-            strokeWidth="1.5"
-            aria-hidden="true"
-            className="absolute inset-0 h-full w-full opacity-50"
-          >
-            <path d="M-20 100C150 40 300 180 450 110S700 60 820 120" />
-            <path d="M-20 160C150 100 300 240 450 170S700 120 820 180" />
-            <path d="M-20 220C150 160 300 300 450 230S700 180 820 240" />
-            <path d="M-20 280C150 220 300 360 450 290S700 240 820 300" />
-            <path d="M-20 340C150 280 300 420 450 350S700 300 820 360" />
-            <path d="M-20 400C150 340 300 480 450 410S700 360 820 420" />
-          </svg>
           <h2 className="relative max-w-[1100px] px-6 text-center font-heading text-[clamp(2.125rem,6vw,6rem)] font-medium leading-none tracking-[-0.03em] text-white">
             From soil to <span className="text-[var(--lime)]">harvest</span>, in
             every field.

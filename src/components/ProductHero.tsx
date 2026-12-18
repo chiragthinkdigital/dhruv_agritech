@@ -744,15 +744,22 @@ export default function ProductHero() {
             <ArrowLeft />
           </button>
           {activeSlide.productId ? (
-            <a
+            <button
+              type="button"
               className={styles["dcp-cta"]}
               dir="auto"
               aria-label={`View ${activeSlide.name} product information`}
-              href={`/products?product=${encodeURIComponent(activeSlide.productId)}`}
+              onClick={() =>
+                window.dispatchEvent(
+                  new CustomEvent("open-product", {
+                    detail: activeSlide.productId,
+                  }),
+                )
+              }
             >
               Explore product
               <ArrowUpRight />
-            </a>
+            </button>
           ) : (
             <button
               className={styles["dcp-cta"]}
