@@ -62,7 +62,7 @@ export default function Cta() {
         <div className="reveal mt-12">
           <a
             ref={buttonRef}
-            href="#contact-details"
+            href="/contact"
             className="inline-flex items-center justify-center rounded-full bg-[var(--deep)] px-10 py-5 text-base font-bold text-white transition-[transform,box-shadow,background-color] duration-200 hover:bg-[var(--ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--mid)] md:px-12 md:py-[22px] md:text-xl"
           >
             Get in touch

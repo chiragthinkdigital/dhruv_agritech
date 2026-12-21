@@ -7,15 +7,15 @@ import { useEffect, useState } from "react";
 
 const leftLinks = [
   { label: "Home", href: "/" },
-  { label: "About", href: "#about" },
+  { label: "About", href: "/about-us" },
   { label: "Products", href: "/products" },
-  { label: "News", href: "#news" },
+  { label: "News", href: "/whats-new" },
 ];
 
 const rightLinks = [
-  { label: "Global Presence", href: "#global-presence" },
-  { label: "Technology", href: "#technology" },
-  { label: "Contact", href: "#contact" },
+  { label: "Global Presence", href: "/global-presence" },
+  { label: "Technology", href: "/technology" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export default function Navbar() {

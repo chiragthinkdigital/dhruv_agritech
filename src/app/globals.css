@@ -81,6 +81,68 @@ h6 {
   }
 }
 
+.bento-sway {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: bento-sway 4s ease-in-out infinite alternate;
+}
+
+.bento-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bento-dot-rise 2.4s ease-out infinite;
+}
+
+.bento-dot-1 {
+  animation-delay: 0s;
+}
+
+.bento-dot-2 {
+  animation-delay: 0.6s;
+}
+
+.bento-dot-3 {
+  animation-delay: 1.2s;
+}
+
+.bento-shield {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bento-shield-pulse 3s ease-in-out infinite alternate;
+}
+
+@keyframes bento-sway {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes bento-dot-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-22px);
+  }
+}
+
+@keyframes bento-shield-pulse {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.05);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -91,6 +153,11 @@ h6 {
     transition: none;
   }
   .marquee-track {
+    animation: none;
+  }
+  .bento-sway,
+  .bento-dot,
+  .bento-shield {
     animation: none;
   }
 }

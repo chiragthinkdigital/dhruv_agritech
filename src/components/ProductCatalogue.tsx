@@ -114,36 +114,59 @@ function ProductCard({
   product: Product;
   onSelect: (product: Product) => void;
 }) {
+  const inquiryHref = `https://wa.me/918830026106?text=${encodeURIComponent(
+    `Hello Dhruv AgriTech, I am interested in ${product.displayName}. Please share product details and quotation.`,
+  )}`;
+  const meta = product.packSizes.length > 0
+    ? `Available in ${product.packSizes.join(", ")}`
+    : product.applicationMethod || "Product details on request";
+
   return (
-    <article className="group flex min-w-0 flex-col border border-[#0e3b2a]/10 bg-white transition duration-300 hover:-translate-y-1 hover:border-[#1e7a4f]/35 hover:shadow-[0_18px_40px_rgba(14,59,42,0.10)]">
+    <article className="group flex min-w-0 flex-col overflow-hidden rounded-[24px] border border-[#0e3b2a]/10 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_48px_rgba(14,59,42,0.10)]">
       <button
         type="button"
         onClick={() => onSelect(product)}
         aria-label={`View ${product.displayName} product information`}
-        className="relative block h-60 w-full overflow-hidden bg-[linear-gradient(180deg,#F3F8EE_0%,#E7F1E3_100%)] p-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[var(--mid)]"
+        className="relative block aspect-[4/3.8] w-full overflow-hidden bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[var(--mid)]"
       >
         <Image
           src={product.image}
           alt={`Dhruv product packaging: ${product.displayName}`}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-          className="object-contain p-5 transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+          className="object-contain p-7 transition-transform duration-500 ease-out group-hover:scale-[1.04]"
         />
       </button>
-      <div className="flex flex-1 flex-col p-5">
+      <div className="flex flex-1 flex-col p-6">
         <span className="text-[0.67rem] font-bold tracking-[0.14em] text-[var(--mid)] uppercase">
           {product.category}
         </span>
-        <h3 className="mt-2 font-heading text-lg font-medium leading-snug tracking-[-0.02em] text-[var(--ink)]">
+        <h3 className="mt-2 font-heading text-[1.35rem] font-medium leading-snug tracking-[-0.02em] text-[var(--ink)]">
           {product.displayName}
         </h3>
-        <button
-          type="button"
-          onClick={() => onSelect(product)}
-          className="mt-5 inline-flex items-center gap-2 self-start text-[0.72rem] font-bold tracking-[0.12em] text-[var(--deep)] uppercase transition-colors hover:text-[var(--mid)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--mid)]"
-        >
-          Product information <ArrowUpRight />
-        </button>
+        <p className="mt-2 text-[0.8rem] font-medium leading-relaxed text-[#5a7465]">
+          {meta}
+        </p>
+        <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-[#355445]">
+          {product.description || "Contact Dhruv for more information about this product."}
+        </p>
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={() => onSelect(product)}
+            className="inline-flex min-h-10 items-center gap-2 rounded-full bg-[var(--deep)] px-5 text-[0.72rem] font-bold tracking-[0.1em] text-white uppercase transition-colors hover:bg-[var(--mid)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--mid)]"
+          >
+            View product <ArrowUpRight />
+          </button>
+          <a
+            href={inquiryHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-10 items-center rounded-full border border-[#0e3b2a]/20 px-5 text-[0.72rem] font-bold tracking-[0.1em] text-[var(--deep)] uppercase transition-colors hover:border-[var(--deep)] hover:bg-[var(--cream)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--mid)]"
+          >
+            Inquiry
+          </a>
+        </div>
       </div>
     </article>
   );
@@ -354,7 +377,7 @@ export default function ProductCatalogue() {
     <section
       id="products-catalogue"
       aria-labelledby="catalogue-heading"
-      className="scroll-mt-24 bg-[var(--cream)] px-6 py-20 md:px-10 md:py-28"
+      className="scroll-mt-24 bg-[#E7F9D6] px-6 py-20 md:px-10 md:py-28"
     >
       <div className="mx-auto w-full max-w-[1600px]">
         <div className="max-w-3xl">
@@ -467,7 +490,7 @@ export default function ProductCatalogue() {
                 >
                   {group.name}
                 </h2>
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                   {group.items.map((product) => (
                     <ProductCard
                       key={product.id}
@@ -480,7 +503,7 @@ export default function ProductCatalogue() {
             ))}
           </div>
         ) : (
-          <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="mt-3 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {filtered.map((product) => (
               <ProductCard
                 key={product.id}
