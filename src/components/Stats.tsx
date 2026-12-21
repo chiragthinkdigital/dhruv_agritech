@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef } from "react";
 
@@ -6,30 +6,53 @@ type Stat = {
   value: number;
   suffix: string;
   label: string;
-  note?: string;
+  subLabel?: string;
+  iconPath: string;
 };
 
 const stats: Stat[] = [
   {
     value: 10500,
     suffix: "",
-    label: "Metric Ton per year",
-    note: "Powder Formulations",
+    label: "Metric tonnes per year",
+    subLabel: "Powder formulations",
+    iconPath: "M4 20h16M6 20l2-12h8l2 12M9 8V5h6v3",
   },
   {
     value: 13500,
     suffix: "",
-    label: "Kilolitre per year",
-    note: "Liquid Formulations",
+    label: "Kilolitres per year",
+    subLabel: "Liquid formulations",
+    iconPath: "M12 3C9 8 6 11 6 15a6 6 0 0012 0c0-4-3-7-6-12z",
   },
-  { value: 55000, suffix: "+", label: "Registered Farmers" },
-  { value: 15, suffix: "+", label: "States Covered" },
-  { value: 1500, suffix: "+", label: "Registered Partners" },
-  { value: 12, suffix: "+", label: "Countries Covered" },
+  {
+    value: 55000,
+    suffix: "+",
+    label: "Registered farmers",
+    iconPath: "M12 21V11M12 11C7 11 5 8 5 4c5 0 7 3 7 7zM12 14c5 0 7-3 7-7-5 0-7 3-7 7z",
+  },
+  {
+    value: 15,
+    suffix: "+",
+    label: "States covered",
+    iconPath: "M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11zM12 8a2 2 0 100 4 2 2 0 000-4z",
+  },
+  {
+    value: 1500,
+    suffix: "+",
+    label: "Registered partners",
+    iconPath: "M3 12l5-5 4 3 4-3 5 5-7 7-3-2-3 2z",
+  },
+  {
+    value: 12,
+    suffix: "+",
+    label: "Countries covered",
+    iconPath: "M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c-4 4-4 14 0 18M12 3c4 4 4 14 0 18",
+  },
 ];
 
 function formatNumber(value: number) {
-  return value.toLocaleString("en-IN");
+  return value.toLocaleString("en-US");
 }
 
 function Counter({ value, suffix }: { value: number; suffix: string }) {
@@ -79,44 +102,70 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
   }, [value, suffix]);
 
   return (
-    <span ref={ref} className="tabular-nums">
-      {formatNumber(0)}
+    <span ref={ref} className="tabular-nums whitespace-nowrap">
+      {formatNumber(value)}
       {suffix}
     </span>
   );
 }
 
+function StatIcon({ path, className }: { path: string; className: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d={path} />
+    </svg>
+  );
+}
+
 export default function Stats() {
   return (
-    <section className="bg-[var(--cream)] px-6 py-16 md:px-10 md:py-24" aria-label="Key figures">
-      <div className="mx-auto max-w-[1600px]">
-        <div className="reveal grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6 xl:grid-cols-6">
-          {stats.map((stat) => (
-            <div
-              key={`${stat.value}-${stat.label}`}
-              className="rounded-[32px] bg-white px-6 py-8 shadow-[0_20px_50px_rgba(14,59,42,0.08)]"
-            >
-              <p className="font-heading text-4xl font-medium leading-none tracking-[-0.04em] sm:text-5xl xl:text-[3.5rem]">
-                <span className="brand-gradient-text">
+    <section className="bg-white" aria-label="Key figures">
+      <div className="mx-auto flex min-h-[460px] max-w-[1232px] items-center px-6 py-10" style={{ boxSizing: "border-box" }}>
+        <div className="grid w-full grid-cols-2 items-start gap-4 min-[1120px]:grid-cols-[repeat(auto-fit,minmax(165px,1fr))]">
+          {stats.map((stat, index) => {
+            const dark = index % 2 === 1;
+            return (
+              <article
+                key={`${stat.value}-${stat.label}`}
+                className={[
+                  "rounded-[80px] px-[10px] pb-12 pt-9 text-center min-[768px]:rounded-[100px]",
+                  dark ? "bg-[#0f2a1d] min-[1120px]:mt-8" : "bg-[#e5f0d8]",
+                ].join(" ")}
+              >
+                <div className="flex justify-center">
+                  <StatIcon
+                    path={stat.iconPath}
+                    className={`h-9 w-9 ${dark ? "text-[#8cc63f]" : "text-[#1d7a46]"}`}
+                  />
+                </div>
+                <p
+                  className={`mt-6 font-heading text-[clamp(28px,8.5vw,36px)] font-semibold leading-[1.1] min-[768px]:text-[36px] ${dark ? "text-white" : "text-[#0f2a1d]"}`}
+                >
                   <Counter value={stat.value} suffix={stat.suffix} />
-                </span>
-              </p>
-              <p className="mt-4 min-h-[2.75rem] text-sm font-medium leading-snug text-[var(--ink)] md:text-base">
-                {stat.label}
-              </p>
-              {stat.note ? (
-                <p className="mt-2 text-[11px] font-medium tracking-[0.14em] text-[#355445] uppercase">
-                  {stat.note}
                 </p>
-              ) : (
-                <p className="mt-2 text-[11px] tracking-[0.14em] text-transparent uppercase select-none" aria-hidden="true">
-                  &nbsp;
+                <p className={`mt-[6px] text-[16px] leading-[1.35] ${dark ? "text-[#e3efe7]" : "text-[#33503f]"}`}>
+                  {stat.label}
                 </p>
-              )}
-            </div>
-          ))}
+                {stat.subLabel ? (
+                  <p className={`mt-[2px] text-[15px] leading-[1.35] ${dark ? "text-[#a9c9b8]" : "text-[#4b6355]"}`}>
+                    {stat.subLabel}
+                  </p>
+                ) : null}
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
   );
 }
+
