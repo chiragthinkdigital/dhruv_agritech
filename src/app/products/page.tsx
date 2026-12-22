@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import ProductCatalogue from "@/components/ProductCatalogue";
 import ProductHero from "@/components/ProductHero";
@@ -26,6 +27,7 @@ export default function ProductsPage() {
       >
         <ProductCatalogue />
       </Suspense>
+      <Footer />
     </main>
   );
 }

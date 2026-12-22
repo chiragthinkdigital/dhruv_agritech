@@ -1,3 +1,4 @@
+﻿import Image from "next/image";
 import Link from "next/link";
 
 const items = [
@@ -6,34 +7,39 @@ const items = [
     text: "Advanced crop nutrition and bio-stimulant solutions developed to support healthier crops, stronger growth, and improved nutrient efficiency.",
     href: "/products",
     cta: "Browse all products",
+    image: "/images/Crop Nutrition Technologies.png",
+    alt: "Crop nutrition products and field application representing Dhruv Agritechnologies crop nutrition technologies",
   },
   {
     title: "Manufacturing Excellence",
     text: "Modern production capabilities and quality-driven processes designed to ensure consistency, reliability, and product integrity.",
     href: "/about-us/manufacturing-and-research#manufacturing",
-    cta: "Inside Our Facility",
+    cta: "Inside our facility",
+    image: "/images/Manufacturing Excellence.png",
+    alt: "Modern manufacturing facility representing Dhruv Agritechnologies production excellence",
   },
   {
     title: "Research & Innovation",
     text: "Scientific research, product development, and field validation focused on creating the next generation of agricultural technologies.",
     href: "/about-us/manufacturing-and-research#research",
-    cta: "Explore Innovation",
+    cta: "Explore innovation",
+    image: "/images/Research & Innovation.png",
+    alt: "Agricultural research and product development representing Dhruv Agritechnologies innovation",
   },
 ];
 
 export default function Advantage() {
   return (
-    <section id="technology" className="bg-white px-6 py-20 md:px-10 md:py-28">
+    <section
+      id="technology"
+      className="bg-[#0C2A1C] px-[5vw] py-[56px] text-white"
+    >
       <div className="mx-auto max-w-[1600px]">
-        <div className="reveal max-w-4xl">
-          <p className="text-sm font-bold tracking-[0.2em] text-[var(--mid)] uppercase">
-            The Dhruv Advantage
-          </p>
-          <h2 className="mt-5 font-heading text-[clamp(2.2rem,5.5vw,4.75rem)] font-medium leading-[0.98] tracking-[-0.035em] text-[var(--ink)]">
-            Science that supports every{" "}
-            <span className="brand-gradient-text">harvest</span>
+        <div className="max-w-[760px]">
+          <h2 className="font-heading text-[clamp(34px,4.6vw,60px)] font-medium leading-[1.05] tracking-[-0.025em] text-white">
+            Science that supports every harvest
           </h2>
-          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-[#355445]">
+          <p className="mt-6 text-[18px] leading-[1.55] text-white/85">
             Backed by research, precision manufacturing, and on-field expertise,
             Dhruv Agritechnologies develops solutions designed to help farmers
             achieve healthier crops, improved productivity, and long-term
@@ -41,29 +47,53 @@ export default function Advantage() {
           </p>
         </div>
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-3">
-          {items.map((item, index) => (
-            <article
-              key={item.title}
-              className="reveal flex h-full flex-col rounded-[36px] border border-[#0e3b2a]/8 bg-[var(--cream)] p-8 shadow-[0_20px_50px_rgba(14,59,42,0.06)]"
-            >
-              <span className="font-heading text-lg font-semibold text-[var(--mid)]">
-                0{index + 1}
-              </span>
-              <h3 className="mt-8 font-heading text-3xl font-medium leading-tight tracking-[-0.02em] text-[var(--ink)]">
-                {item.title}
-              </h3>
-              <p className="mt-5 flex-1 text-base leading-relaxed text-[#355445] md:text-lg">
-                {item.text}
-              </p>
-              <Link
-                href={item.href}
-                className="mt-8 inline-flex items-center gap-2 text-sm font-bold tracking-[0.08em] text-[var(--deep)] uppercase transition-colors hover:text-[var(--mid)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--mid)]"
+        <div className="mt-[40px]">
+          {items.map((item, index) => {
+            const imageLeft = index === 1;
+            return (
+              <article
+                key={item.title}
+                className={`grid grid-cols-1 border-t border-white/25 py-[28px] min-[850px]:items-stretch ${
+                  imageLeft
+                    ? "min-[850px]:grid-cols-[1fr_1.5fr]"
+                    : "min-[850px]:grid-cols-[1.5fr_1fr]"
+                }`}
               >
-                {item.cta} <span aria-hidden="true">↗</span>
-              </Link>
-            </article>
-          ))}
+                <div
+                  className={`relative min-h-[240px] overflow-hidden rounded-[8px] min-[850px]:min-h-[340px] ${
+                    imageLeft ? "min-[850px]:order-1" : "min-[850px]:order-2"
+                  }`}
+                >
+                  <Image
+                    src={item.image}
+                    alt={item.alt}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 849px) 90vw, 40vw"
+                  />
+                </div>
+
+                <div
+                  className={`flex flex-col justify-center px-0 py-[40px] min-[850px]:px-[5vw] ${
+                    imageLeft ? "min-[850px]:order-2" : "min-[850px]:order-1"
+                  }`}
+                >
+                  <h3 className="font-heading text-[clamp(24px,2.8vw,38px)] font-medium leading-[1.15] tracking-[-0.02em] text-white">
+                    {item.title}
+                  </h3>
+                  <p className="mt-5 max-w-[640px] text-[18px] leading-[1.55] text-white/82">
+                    {item.text}
+                  </p>
+                  <Link
+                    href={item.href}
+                    className="mt-7 inline-flex w-fit items-center text-[18px] font-semibold text-white underline decoration-white/70 underline-offset-[5px] transition-colors hover:text-[#CFE8A8] hover:decoration-[#CFE8A8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#72B52C]"
+                  >
+                    {item.cta}
+                  </Link>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
