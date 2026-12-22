@@ -5,14 +5,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-const leftLinks = [
+const navLinks = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about-us" },
   { label: "Products", href: "/products" },
   { label: "News", href: "/whats-new" },
-];
-
-const rightLinks = [
   { label: "Global Presence", href: "/global-presence" },
   { label: "Technology", href: "/technology" },
   { label: "Contact", href: "/contact" },
@@ -43,7 +40,7 @@ export default function Navbar() {
 
   const isSolid = pathname !== "/" || scrolled;
 
-  const linkClass = `whitespace-nowrap text-[13px] font-medium tracking-[0.16em] uppercase transition-colors ${
+  const linkClass = `whitespace-nowrap text-[13px] font-medium tracking-[0.16em] uppercase transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#72B52C] ${
     isSolid
       ? "text-[var(--ink)]/80 hover:text-[var(--ink)]"
       : "text-white/90 hover:text-white"
@@ -57,28 +54,20 @@ export default function Navbar() {
           : "bg-transparent"
       }`}
     >
-      <nav className="mx-auto grid h-24 w-full max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center gap-x-10 px-6 md:px-10 lg:gap-x-20 xl:gap-x-28">
-        <div className="hidden min-w-0 items-center justify-end gap-6 md:flex lg:gap-10 xl:gap-14">
-          {leftLinks.map((link) => (
-            <Link key={link.label} href={link.href} className={linkClass}>
-              {link.label}
-            </Link>
-          ))}
-        </div>
-
-        <Link href="/" className="mx-2 justify-self-center lg:mx-6" aria-label="Dhruv AgriTech home">
+      <nav className="mx-auto flex h-24 w-full max-w-[1600px] items-center justify-between gap-x-8 px-6 md:px-10 lg:justify-center lg:gap-x-24 xl:gap-x-40">
+        <Link href="/" className="shrink-0" aria-label="Dhruv AgriTech home">
           <Image
             src="/images/logo.webp"
             alt="Dhruv AgriTech"
             width={220}
             height={64}
             priority
-            className="h-10 w-auto md:h-12 lg:h-14"
+            className="h-11 w-auto md:h-[52px] xl:h-16"
           />
         </Link>
 
-        <div className="hidden min-w-0 items-center justify-start gap-6 md:flex lg:gap-10 xl:gap-14">
-          {rightLinks.map((link) => (
+        <div className="hidden items-center gap-x-6 lg:flex xl:gap-x-9">
+          {navLinks.map((link) => (
             <Link key={link.label} href={link.href} className={linkClass}>
               {link.label}
             </Link>
@@ -90,7 +79,7 @@ export default function Navbar() {
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className="ml-auto inline-flex h-10 w-10 flex-col items-center justify-center gap-1.5 justify-self-end md:hidden"
+          className="inline-flex h-10 w-10 flex-col items-center justify-center gap-1.5 lg:hidden"
         >
           <span
             className={`h-px w-6 transition-transform ${isSolid || open ? "bg-[var(--ink)]" : "bg-white"} ${open ? "translate-y-[7px] rotate-45" : ""}`}
@@ -106,14 +95,14 @@ export default function Navbar() {
 
       {open && (
         <div
-          className={`border-t px-6 py-6 backdrop-blur-md md:hidden ${
+          className={`border-t px-6 py-6 backdrop-blur-md lg:hidden ${
             isSolid
               ? "border-[#0e3b2a]/10 bg-white/95"
               : "border-white/15 bg-[#132a18]/85"
           }`}
         >
           <div className="mx-auto flex max-w-[1400px] flex-col gap-5">
-            {[...leftLinks, ...rightLinks].map((link) => (
+            {navLinks.map((link) => (
               <Link
                 key={link.label}
                 href={link.href}
@@ -129,4 +118,3 @@ export default function Navbar() {
     </header>
   );
 }
-

@@ -1,9 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef } from "react";
 
 const sentence =
-  "Agriculture is evolving. We combine science, soil insight and dependable crop nutrition to deliver *clear solutions*, so every field can *grow better* across every season.";
+  "Agriculture is evolving. We combine science and crop nutrition to help every field *grow better,* season after season.";
 
 type Token = { text: string; key: boolean };
 
@@ -80,11 +81,19 @@ export default function WhyUs() {
 
   return (
     <section ref={sectionRef} id="about" className="relative h-[180vh] bg-[var(--cream)] md:h-[260vh]">
-      <div className="sticky top-0 flex h-screen flex-col justify-center px-6 md:px-[7vw]">
-        <p className="mb-6 text-sm font-bold tracking-[0.2em] text-[var(--mid)] uppercase">
+      <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden px-6 md:px-[7vw]">
+        <Image
+          src="/images/hand-painted-watercolor-summer-tropical-pattern.png"
+          alt=""
+          fill
+          aria-hidden="true"
+          className="pointer-events-none object-cover object-center opacity-25"
+          sizes="100vw"
+        />
+        <p className="relative z-10 mb-6 text-sm font-bold tracking-[0.2em] text-[var(--mid)] uppercase">
           Why Dhruv AgriTech
         </p>
-        <h2 className="max-w-[1200px] text-[clamp(2rem,4.6vw,4.25rem)] font-medium leading-[1.12] tracking-[-0.02em]">
+        <h2 className="relative z-10 max-w-[1200px] text-[clamp(2rem,4.6vw,4.25rem)] font-medium leading-[1.12] tracking-[-0.02em]">
           {tokens.map((token, i) => (
             <span
               key={`${token.text}-${i}`}
