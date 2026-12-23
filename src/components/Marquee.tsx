@@ -1,10 +1,13 @@
 const words = [
-  "Crop Nutrition",
-  "Soil Health",
-  "Bio Stimulants",
-  "Foliar Solutions",
-  "Micronutrients",
-  "Sustainable Farming",
+  "Micronutrient Fertilisers",
+  "Beneficial Elemental Fertiliser",
+  "Speciality NPK and Micronutrient Fertilizer",
+  "Nutrient Based Plant Protector",
+  "Biostimulant Series",
+  "Biofertilizers",
+  "Biopesticides",
+  "Adjuvant",
+  "Insecticides & Pesticides",
 ];
 
 export default function Marquee() {

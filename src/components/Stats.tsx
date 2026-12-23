@@ -130,15 +130,15 @@ export default function Stats() {
   return (
     <section className="bg-white" aria-label="Key figures">
       <div className="mx-auto flex min-h-[460px] max-w-[1232px] items-center px-6 py-10" style={{ boxSizing: "border-box" }}>
-        <div className="grid w-full grid-cols-2 items-start gap-4 min-[1120px]:grid-cols-[repeat(auto-fit,minmax(165px,1fr))]">
+        <div className="grid w-full grid-cols-2 items-stretch gap-4 min-[1120px]:grid-cols-[repeat(auto-fit,minmax(165px,1fr))]">
           {stats.map((stat, index) => {
             const dark = index % 2 === 1;
             return (
               <article
                 key={`${stat.value}-${stat.label}`}
                 className={[
-                  "rounded-[80px] px-[10px] pb-12 pt-9 text-center min-[768px]:rounded-[100px]",
-                  dark ? "bg-[#0f2a1d] min-[1120px]:mt-8" : "bg-[#e5f0d8]",
+                  "rounded-[18px] px-4 pb-10 pt-9 text-center",
+                  dark ? "bg-[#0f2a1d]" : "bg-[#e5f0d8]",
                 ].join(" ")}
               >
                 <div className="flex justify-center">

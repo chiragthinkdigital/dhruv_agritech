@@ -83,11 +83,11 @@ export default function WhyUs() {
     <section ref={sectionRef} id="about" className="relative h-[180vh] bg-[var(--cream)] md:h-[260vh]">
       <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden px-6 pt-16 md:px-[7vw] md:pt-24">
         <Image
-          src="/images/hand-painted-watercolor-summer-tropical-pattern.png"
+          src="/images/hand-painted-watercolor-summer-tropical-pattern2.png"
           alt=""
           fill
           aria-hidden="true"
-          className="pointer-events-none object-cover object-center opacity-30"
+          className="pointer-events-none object-cover object-center opacity-80"
           sizes="100vw"
         />
         <p className="relative z-10 mb-6 text-sm font-bold tracking-[0.2em] text-[var(--mid)] uppercase">

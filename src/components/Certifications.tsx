@@ -24,6 +24,16 @@
     href: "/certificates/DAPL%20BIOSTIMULANT%20AMENDED%20LICENCE%2030.09.2026.pdf",
     note: "First two pages (extract)",
   },
+  {
+    title: "Udyam Registration Certificate",
+    href: "/certificates/Udyam%20Registration%20Certificate.pdf",
+    note: "Full document",
+  },
+  {
+    title: "GST Certificate",
+    href: "/certificates/11%29%20GST%20Certificate.pdf",
+    note: "Full document",
+  },
 ];
 
 export default function Certifications() {
@@ -58,9 +68,9 @@ export default function Certifications() {
 }
 
 const css = `
-.cert-wrap{max-width:1240px;margin:0 auto;padding:40px 24px}
+.cert-wrap{max-width:1600px;margin:0 auto;padding:40px 24px}
 .cert-heading{margin:0 0 22px;font-family:var(--font-lexend),Arial,Helvetica,sans-serif;font-size:clamp(28px,3.4vw,42px);font-weight:500;line-height:1.15;letter-spacing:-0.02em;color:#0C2A1C}
-.cert-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;align-items:stretch}
+.cert-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:24px;align-items:stretch}
 .cert-folder{display:flex;flex-direction:column;position:relative;padding-top:18px;color:inherit;text-decoration:none;min-width:0;transition:transform 200ms ease}
 .cert-folder::before{content:"";position:absolute;top:0;left:0;width:45%;height:18px;background:#0C2A1C;border-radius:10px 10px 0 0}
 .cert-folder-body{background:#0C2A1C;border-radius:0 14px 14px 14px;padding:24px 18px;min-height:200px;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
@@ -69,7 +79,10 @@ const css = `
 .cert-folder-link{display:inline-block;font-family:var(--font-source-sans-3),Arial,Helvetica,sans-serif;font-size:15px;font-weight:600;line-height:1.4;color:#B9E27A;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 .cert-folder:hover{transform:translateY(-4px)}
 .cert-folder:focus-visible{outline:2px solid #72B52C;outline-offset:4px;border-radius:10px}
-@media (max-width:1000px){
+@media (max-width:1400px){
+.cert-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:900px){
 .cert-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:560px){

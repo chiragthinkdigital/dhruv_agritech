@@ -131,27 +131,6 @@ export default function Footer() {
         ))}
       </div>
       <div className="ft-wrap">
-        <div className="ft-top">
-          <h2>
-            Across borders, across seasons,
-            <br />
-            growing better.
-          </h2>
-          <div className="ft-social">
-            {socials.map((social) => (
-              <a
-                key={social.label}
-                href={social.href}
-                aria-label={social.label}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {social.icon}
-              </a>
-            ))}
-          </div>
-        </div>
-
         <div className="ft-grid">
           <div className="ft-brand">
             <div className="ft-logo-panel">
@@ -167,6 +146,19 @@ export default function Footer() {
               An Indian crop nutrition manufacturer and a partner to agriculture
               worldwide.
             </p>
+            <div className="ft-social">
+              {socials.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  aria-label={social.label}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {social.icon}
+                </a>
+              ))}
+            </div>
           </div>
 
           <FooterLinks title="Company" items={companyLinks} />
@@ -223,7 +215,7 @@ const css = `
 .ft-wrap{position:relative;z-index:1;max-width:1600px;margin:0 auto;padding:0 clamp(20px,6vw,120px)}
 .ft-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px;padding:72px 0 48px;border-bottom:1px solid rgba(255,255,255,0.5)}
 .ft h2{font-size:clamp(30px,4.4vw,66px);font-weight:500;line-height:1.2;letter-spacing:-.01em;max-width:980px}
-.ft-social{display:flex;flex-wrap:wrap;gap:12px}
+.ft-social{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .ft .ft-social a{display:grid;place-items:center;width:52px;height:52px;border-radius:5px;background:#2f9e06;color:#fff;flex:0 0 auto;transition:background-color .2s ease,color .2s ease}
 .ft .ft-social a:hover{background:#3fb514;color:#fff}
 .ft-social svg{width:26px;height:26px;display:block}
