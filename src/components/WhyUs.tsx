@@ -81,13 +81,13 @@ export default function WhyUs() {
 
   return (
     <section ref={sectionRef} id="about" className="relative h-[180vh] bg-[var(--cream)] md:h-[260vh]">
-      <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden px-6 md:px-[7vw]">
+      <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden px-6 pt-16 md:px-[7vw] md:pt-24">
         <Image
           src="/images/hand-painted-watercolor-summer-tropical-pattern.png"
           alt=""
           fill
           aria-hidden="true"
-          className="pointer-events-none object-cover object-center opacity-25"
+          className="pointer-events-none object-cover object-center opacity-30"
           sizes="100vw"
         />
         <p className="relative z-10 mb-6 text-sm font-bold tracking-[0.2em] text-[var(--mid)] uppercase">
@@ -102,7 +102,7 @@ export default function WhyUs() {
               }}
               data-key={token.key ? "1" : "0"}
               className="transition-colors duration-200"
-              style={{ color: "#C9D6CC" }}
+              style={{ color: "#aab6ad" }}
             >
               {token.text}{" "}
             </span>

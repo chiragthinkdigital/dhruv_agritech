@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import Marquee from "@/components/Marquee";
 import Navbar from "@/components/Navbar";
+import Preloader from "@/components/Preloader";
 import ProductCategories from "@/components/ProductCategories";
 import Recognition from "@/components/Recognition";
 import Reveal from "@/components/Reveal";
@@ -17,6 +18,7 @@ import WhyUs from "@/components/WhyUs";
 export default function Home() {
   return (
     <main className="min-h-screen bg-[var(--cream)]">
+      <Preloader />
       <ScrollProgress />
       <Navbar />
       <Hero />

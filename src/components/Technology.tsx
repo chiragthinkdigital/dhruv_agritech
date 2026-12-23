@@ -15,24 +15,6 @@ const features = [
   { number: "03", label: "Suitable for all crops" },
 ];
 
-const platforms = [
-  {
-    number: "01",
-    title: "CBP Technology",
-    body: "Explore the existing NEOFERT CBP and Ferrokopa technology films for an introduction to the company's product technology.",
-    href: "#technology-films",
-    cta: "Watch technology films",
-    internal: true,
-  },
-  {
-    number: "02",
-    title: "Chelated micronutrients",
-    body: "Discover the NEOFERT chelated micronutrient product range, including zinc, iron, calcium, magnesium, copper and manganese formulations.",
-    href: "/products",
-    cta: "Browse micronutrient products",
-    internal: true,
-  },
-];
 
 const films = [
   {
@@ -50,51 +32,84 @@ const films = [
 export default function Technology() {
   return (
     <div className="bg-[var(--cream)] pt-24">
-      <section className="px-6 pb-16 pt-10 md:px-10 md:pb-24 md:pt-14">
-        <div className="mx-auto max-w-[1600px]">
-          <nav aria-label="Breadcrumb" className="text-sm text-[#5a6f61]">
-            <Link href="/" className="transition-colors hover:text-[var(--deep)]">Home</Link>
-            <span className="mx-2 text-[#8a9a8e]">/</span>
-            <span className="text-[var(--deep)]">Technology</span>
+      <section className="relative overflow-hidden bg-[#0b2a1d] px-6 pb-0 md:px-10">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_70%_at_75%_40%,rgba(120,184,42,0.22),transparent_70%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_40%_50%_at_15%_80%,rgba(30,122,79,0.35),transparent_70%)]" />
+        <div className="pointer-events-none absolute right-[8%] top-[12%] h-72 w-72 rounded-full border border-white/[0.07]" />
+        <div className="pointer-events-none absolute right-[10%] top-[16%] h-48 w-48 rounded-full border border-white/[0.07]" />
+
+        <div className="relative mx-auto max-w-[1600px]">
+          <nav aria-label="Breadcrumb" className="pt-10 text-sm text-white/55 md:pt-14">
+            <Link href="/" className="transition-colors hover:text-white">Home</Link>
+            <span className="mx-2 text-white/30">/</span>
+            <span className="text-white/85">Technology</span>
           </nav>
-          <div className="mt-8 grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-16">
-            <div className="reveal">
-              <p className="text-sm font-bold tracking-[0.2em] text-[var(--mid)] uppercase">Technology</p>
-              <h1 className="mt-5 max-w-[980px] font-heading text-[clamp(2.6rem,6.2vw,5.8rem)] font-medium leading-[0.94] tracking-[-0.04em] text-[var(--ink)]">
-                Technology <span className="brand-gradient-text">for agriculture.</span>
+
+          <div className="grid gap-10 pb-12 pt-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-end lg:gap-8 lg:pb-0 lg:pt-14">
+            <div className="reveal max-w-3xl pb-2 lg:pb-20">
+              <p className="inline-flex items-center gap-3 text-sm font-bold tracking-[0.2em] text-[#c8f169] uppercase">
+                <span className="h-px w-8 bg-[#c8f169]/70" aria-hidden="true" />
+                Technology
+              </p>
+              <h1 className="mt-6 font-heading text-[clamp(2.8rem,6.5vw,5.8rem)] font-medium leading-[0.92] tracking-[-0.04em] text-[#f7faf1]">
+                Science that
+                <span className="mt-1 block text-[#8ed462]">feeds the field.</span>
               </h1>
-              <p className="mt-8 max-w-3xl text-lg leading-relaxed text-[#355445]">
-                Explore Dhruv&apos;s agricultural technology, crop nutrition product range and research capabilities.
+              <p className="mt-8 max-w-2xl text-lg leading-relaxed text-white/72">
+                Explore Dhruv&apos;s agricultural technology, crop nutrition product range and research capabilities&mdash;built to perform where it matters most.
               </p>
               <div className="mt-10 flex flex-wrap items-center gap-4">
                 <a
                   href="#technology-films"
-                  className="inline-flex items-center gap-3 rounded-full bg-[var(--deep)] px-7 py-4 text-sm font-bold tracking-[0.06em] text-white uppercase transition-colors hover:bg-[var(--ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--mid)]"
+                  className="inline-flex items-center gap-3 rounded-full bg-[var(--lime)] px-7 py-4 text-sm font-bold tracking-[0.06em] text-[var(--ink)] uppercase transition-colors hover:bg-[#d8f57f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c8f169]"
                 >
                   Watch technology films <ArrowIcon />
                 </a>
                 <Link
                   href="/products"
-                  className="inline-flex items-center gap-3 rounded-full border border-[#0e3b2a]/20 bg-white/70 px-7 py-4 text-sm font-bold tracking-[0.06em] text-[var(--deep)] uppercase transition-colors hover:border-[var(--deep)] hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--mid)]"
+                  className="inline-flex items-center gap-3 rounded-full border border-white/25 px-7 py-4 text-sm font-bold tracking-[0.06em] text-white uppercase transition-colors hover:border-white/60 hover:bg-white/[0.06] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c8f169]"
                 >
                   Explore products <ArrowIcon />
                 </Link>
               </div>
+
+              <div className="mt-14 grid grid-cols-3 gap-6 border-t border-white/12 pt-8 max-w-xl">
+                {[
+                  { value: "CBP", label: "Technology platform" },
+                  { value: "500 ml", label: "Distributor pack" },
+                  { value: "All crops", label: "Field application" },
+                ].map((item) => (
+                  <div key={item.label}>
+                    <p className="font-heading text-2xl font-medium tracking-[-0.02em] text-[#f7faf1] sm:text-[1.7rem]">
+                      {item.value}
+                    </p>
+                    <p className="mt-2 text-sm leading-snug text-white/55">{item.label}</p>
+                  </div>
+                ))}
+              </div>
             </div>
-            <div className="reveal relative overflow-hidden rounded-[36px] border border-[#0e3b2a]/10 bg-[linear-gradient(180deg,#eef6ea_0%,#dbe9d3_100%)] px-8 py-10 shadow-[0_24px_70px_rgba(14,59,42,0.10)] md:px-10 md:py-12">
-              <p className="text-xs font-bold tracking-[0.2em] text-[var(--mid)] uppercase">Product spotlight</p>
-              <p className="mt-4 max-w-sm font-heading text-3xl font-medium leading-[1.06] tracking-[-0.03em] text-[var(--ink)]">
-                NEOFERT Distributor
-              </p>
-              <div className="relative mx-auto mt-8 h-[360px] max-w-[280px] md:h-[440px]">
-                <Image
-                  src="/media/technology/neofert-distributor-transparent.png"
-                  alt="Original NEOFERT Distributor product packaging"
-                  fill
-                  priority
-                  className="object-contain"
-                  sizes="(max-width: 768px) 280px, 320px"
-                />
+
+            <div className="reveal relative mx-auto flex w-full max-w-[620px] items-end justify-center lg:max-w-none">
+              <div className="pointer-events-none absolute bottom-0 left-1/2 h-[72%] w-[88%] -translate-x-1/2 rounded-t-[220px] bg-[linear-gradient(180deg,rgba(200,241,105,0.16)_0%,rgba(120,184,42,0.06)_45%,rgba(11,42,29,0)_100%)]" />
+              <div className="pointer-events-none absolute bottom-[10%] left-1/2 h-px w-[70%] -translate-x-1/2 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+              <div className="relative z-10 w-full px-6 pb-0 pt-8 sm:px-10">
+                <p className="mb-6 text-center text-[11px] font-bold tracking-[0.24em] text-white/45 uppercase">
+                  Product spotlight
+                </p>
+                <div className="relative mx-auto h-[340px] w-full max-w-[320px] sm:h-[440px] sm:max-w-[360px] lg:h-[540px] lg:max-w-[400px]">
+                  <Image
+                    src="/media/technology/neofert-distributor-transparent.png"
+                    alt="Original NEOFERT Distributor product packaging"
+                    fill
+                    priority
+                    className="object-contain object-bottom drop-shadow-[0_30px_60px_rgba(0,0,0,0.35)]"
+                    sizes="(max-width: 640px) 320px, (max-width: 1024px) 360px, 400px"
+                  />
+                </div>
+              </div>
+              <div className="absolute right-0 top-10 hidden rounded-2xl border border-white/10 bg-white/[0.06] px-5 py-4 backdrop-blur-sm sm:block lg:right-2 lg:top-16">
+                <p className="text-[11px] font-bold tracking-[0.16em] text-[#c8f169] uppercase">NEOFERT</p>
+                <p className="mt-1 font-heading text-lg font-medium text-white">Distributor</p>
               </div>
             </div>
           </div>
@@ -131,45 +146,66 @@ export default function Technology() {
         </div>
       </section>
 
-      <section className="bg-[#f7faf2] px-6 py-20 md:px-10 md:py-28">
-        <div className="mx-auto max-w-[1184px]">
-          <div className="reveal max-w-3xl">
-            <p className="text-sm font-bold tracking-[0.2em] text-[var(--mid)] uppercase">Technology platforms</p>
-            <h2 className="mt-5 font-heading text-[clamp(2.1rem,4vw,3.5rem)] font-medium leading-[1.02] tracking-[-0.035em] text-[var(--ink)]">
-              Practical technology,{" "}
-              <span className="brand-gradient-text">built for crop performance.</span>
+      <section className="bg-[#0d2a1c] px-5 py-14 md:px-[72px] md:py-14">
+        <div className="mx-auto max-w-[1140px]">
+          <div className="reveal max-w-[800px]">
+            <p className="font-sans text-[15px] font-bold tracking-[0.2em] text-[#b5e05a] uppercase">
+              Technology Platforms
+            </p>
+            <h2 className="mt-5 font-heading text-[32px] font-medium leading-[1.15] tracking-[-0.02em] md:text-[46px]">
+              <span className="text-white">Practical technology, </span>
+              <span className="text-[#b5e05a]">built for crop performance.</span>
             </h2>
           </div>
-          <div className="mt-14 grid gap-6 md:grid-cols-2">
-            {platforms.map((platform) => (
-              <article
-                key={platform.number}
-                className="reveal flex min-w-0 flex-col rounded-[28px] border border-[#0e3b2a]/10 bg-white p-8 md:p-10"
-              >
-                <p className="text-sm font-bold tracking-[0.16em] text-[var(--mid)]">{platform.number}</p>
-                <h3 className="mt-5 font-heading text-[2rem] font-medium leading-[1.08] tracking-[-0.03em] text-[var(--ink)]">
-                  {platform.title}
+
+          <div className="mt-10 grid gap-6 md:grid-cols-[5fr_7fr]">
+            <article className="reveal flex min-w-0 flex-col justify-between rounded-[28px] bg-[#b5e05a] p-10 text-[#0d2a1c] transition-transform duration-200 ease-out hover:-translate-y-1 motion-reduce:transform-none motion-reduce:transition-none">
+              <div>
+                <h3 className="font-heading text-[32px] font-medium leading-[1.15] tracking-[-0.02em]">
+                  CBP Technology
                 </h3>
-                <p className="mt-5 text-base leading-relaxed text-[#355445]">{platform.body}</p>
-                <div className="mt-8">
-                  {platform.internal ? (
-                    <Link
-                      href={platform.href}
-                      className="inline-flex items-center gap-3 rounded-full border border-[#0e3b2a]/20 bg-[var(--cream)] px-6 py-3.5 text-sm font-bold tracking-[0.06em] text-[var(--deep)] uppercase transition-colors hover:border-[var(--deep)] hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--mid)]"
+                <p className="mt-5 font-sans text-[18px] leading-[1.6] text-[#0d2a1c]">
+                  Explore the existing NEOFERT CBP and Ferrokopa technology films for an introduction to the company&apos;s product technology.
+                </p>
+              </div>
+              <div className="mt-10">
+                <a
+                  href="#technology-films"
+                  className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#0d2a1c] px-7 py-3 font-sans text-[15px] font-bold tracking-[0.04em] text-white uppercase transition-transform duration-200 ease-out hover:-translate-y-0.5 motion-reduce:transform-none motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f7faf3]"
+                >
+                  Watch technology films <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+
+            <article className="reveal flex min-w-0 flex-col justify-between rounded-[28px] bg-[#f7faf3] p-10 text-[#0d2a1c] transition-transform duration-200 ease-out hover:-translate-y-1 motion-reduce:transform-none motion-reduce:transition-none">
+              <div>
+                <h3 className="font-heading text-[32px] font-medium leading-[1.15] tracking-[-0.02em]">
+                  Chelated micronutrients
+                </h3>
+                <p className="mt-5 font-sans text-[18px] leading-[1.6] text-[#0d2a1c]">
+                  Discover the NEOFERT chelated micronutrient product range, including zinc, iron, calcium, magnesium, copper and manganese formulations.
+                </p>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  {["Zn", "Fe", "Ca", "Mg", "Cu", "Mn"].map((el) => (
+                    <div
+                      key={el}
+                      className="flex h-[60px] w-[60px] items-center justify-center rounded-[14px] bg-[#e3efd8] font-sans text-[18px] font-semibold text-[#0d2a1c]"
                     >
-                      {platform.cta} <ArrowIcon />
-                    </Link>
-                  ) : (
-                    <a
-                      href={platform.href}
-                      className="inline-flex items-center gap-3 rounded-full border border-[#0e3b2a]/20 bg-[var(--cream)] px-6 py-3.5 text-sm font-bold tracking-[0.06em] text-[var(--deep)] uppercase transition-colors hover:border-[var(--deep)] hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--mid)]"
-                    >
-                      {platform.cta} <ArrowIcon />
-                    </a>
-                  )}
+                      {el}
+                    </div>
+                  ))}
                 </div>
-              </article>
-            ))}
+              </div>
+              <div className="mt-10">
+                <Link
+                  href="/products"
+                  className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#0d2a1c] px-7 py-3 font-sans text-[15px] font-bold tracking-[0.04em] text-white uppercase transition-transform duration-200 ease-out hover:-translate-y-0.5 motion-reduce:transform-none motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b5e05a]"
+                >
+                  Browse micronutrient products <span aria-hidden="true">↗</span>
+                </Link>
+              </div>
+            </article>
           </div>
         </div>
       </section>

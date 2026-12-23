@@ -1,11 +1,13 @@
-const certificates = [
+﻿const certificates = [
   {
     title: "Certificate of Incorporation",
     href: "/certificates/DAPL%20CERTIFICATE%20OF%20INCORPORATION.pdf",
+    note: "Full document",
   },
   {
     title: "Importer Exporter Code",
     href: "/certificates/DAPL%20IEC%20CERTIFICATE.pdf",
+    note: "Full document",
   },
   {
     title: "Fertilizer Sale Licence",
@@ -26,44 +28,27 @@ const certificates = [
 
 export default function Certifications() {
   return (
-    <section className="bg-[var(--cream)] px-6 py-20 md:px-10 md:py-28">
-      <div className="mx-auto max-w-[1600px]">
-        <div className="reveal max-w-3xl">
-          <p className="text-sm font-bold tracking-[0.2em] text-[var(--mid)] uppercase">
-            Trust & Compliance
-          </p>
-          <h2 className="mt-5 font-heading text-[clamp(2.2rem,5.5vw,4.5rem)] font-medium leading-[0.98] tracking-[-0.035em] text-[var(--ink)]">
-            Our licences and{" "}
-            <span className="brand-gradient-text">certifications</span>
-          </h2>
-        </div>
+    <section className="bg-[#F6FAF1]">
+      <style>{css}</style>
+      <div className="cert-wrap">
+        <h2 className="cert-heading reveal">Our licences and certifications</h2>
 
-        <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-5">
+        <div className="cert-grid">
           {certificates.map((cert) => (
             <a
               key={cert.title}
               href={cert.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="reveal group flex min-h-[180px] flex-col justify-between rounded-[32px] bg-white p-7 shadow-[0_20px_50px_rgba(14,59,42,0.08)] transition-transform duration-300 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--mid)]"
+              className="cert-folder reveal"
             >
-              <div>
-                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--mint)] text-[var(--deep)]">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5" aria-hidden="true">
-                    <path d="M7 3h7l5 5v13H7z" />
-                    <path d="M14 3v5h5M9 13h6M9 17h6" />
-                  </svg>
+              <div className="cert-folder-body">
+                <div className="cert-folder-content">
+                  <h3 className="cert-folder-title">{cert.title}</h3>
+                  <p className="cert-folder-note">{cert.note}</p>
                 </div>
-                <h3 className="mt-6 font-heading text-xl font-medium leading-snug tracking-[-0.01em] text-[var(--ink)]">
-                  {cert.title}
-                </h3>
-                {cert.note ? (
-                  <p className="mt-3 text-sm leading-relaxed text-[#355445]">{cert.note}</p>
-                ) : null}
+                <span className="cert-folder-link">View document</span>
               </div>
-              <span className="mt-8 inline-flex items-center gap-2 text-sm font-bold tracking-[0.08em] text-[var(--mid)] uppercase">
-                View document <span aria-hidden="true">↗</span>
-              </span>
             </a>
           ))}
         </div>
@@ -71,3 +56,28 @@ export default function Certifications() {
     </section>
   );
 }
+
+const css = `
+.cert-wrap{max-width:1240px;margin:0 auto;padding:40px 24px}
+.cert-heading{margin:0 0 22px;font-family:var(--font-lexend),Arial,Helvetica,sans-serif;font-size:clamp(28px,3.4vw,42px);font-weight:500;line-height:1.15;letter-spacing:-0.02em;color:#0C2A1C}
+.cert-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;align-items:stretch}
+.cert-folder{display:flex;flex-direction:column;position:relative;padding-top:18px;color:inherit;text-decoration:none;min-width:0;transition:transform 200ms ease}
+.cert-folder::before{content:"";position:absolute;top:0;left:0;width:45%;height:18px;background:#0C2A1C;border-radius:10px 10px 0 0}
+.cert-folder-body{background:#0C2A1C;border-radius:0 14px 14px 14px;padding:24px 18px;min-height:200px;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.cert-folder-title{margin:0;font-family:var(--font-lexend),Arial,Helvetica,sans-serif;font-size:19px;font-weight:500;line-height:1.3;color:#FFFFFF}
+.cert-folder-note{margin:8px 0 0;font-family:var(--font-source-sans-3),Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#C5D9CC}
+.cert-folder-link{display:inline-block;font-family:var(--font-source-sans-3),Arial,Helvetica,sans-serif;font-size:15px;font-weight:600;line-height:1.4;color:#B9E27A;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.cert-folder:hover{transform:translateY(-4px)}
+.cert-folder:focus-visible{outline:2px solid #72B52C;outline-offset:4px;border-radius:10px}
+@media (max-width:1000px){
+.cert-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+.cert-grid{grid-template-columns:1fr}
+.cert-folder-body{min-height:0}
+}
+@media (prefers-reduced-motion:reduce){
+.cert-folder{transition:none}
+.cert-folder:hover{transform:none}
+}
+`;

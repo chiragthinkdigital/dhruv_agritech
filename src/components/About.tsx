@@ -14,20 +14,11 @@ export default function About() {
             <span className="brand-gradient-text">modern agriculture</span>
           </h2>
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-[#355445]">
-            Dhruv Agritechnologies Pvt. Ltd. is a research-driven agricultural
-            solutions company engaged in the development and manufacturing of
-            specialty fertilizers, chelated micronutrients, biostimulants and
-            advanced crop nutrition products. With its manufacturing
-            infrastructure in Nashik, Maharashtra, the company combines
-            scientific research, innovative formulations and modern production
-            technologies to deliver quality agricultural solutions for diverse
-            crops and growing conditions.
+           
+Dhruv Agritechnologies Pvt. Ltd. is a research-driven agricultural solutions company specialising in specialty fertilizers, chelated micronutrients, biostimulants, and advanced crop nutrition products, backed by modern manufacturing infrastructure in Nashik, Maharashtra.
           </p>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#355445]">
-            Through continuous innovation and a strong commitment to quality,
-            Dhruv Agritechnologies aims to enhance nutrient efficiency, improve
-            crop productivity and contribute to sustainable agriculture across
-            domestic and international markets.
+            Driven by scientific research, innovation, and quality, the company develops solutions that improve nutrient efficiency, enhance crop productivity, and promote sustainable agriculture across domestic and international markets.
           </p>
           <Link
             href="/about-us"
@@ -40,7 +31,7 @@ export default function About() {
 
         <div className="reveal relative order-1 overflow-hidden rounded-[40px] bg-[var(--cream)] shadow-[0_24px_70px_rgba(14,59,42,0.1)] lg:order-2">
           <Image
-            src="/media/company/manufacturing-hero-building.png"
+            src="/media/company/manufacturing-hero-building.jpg"
             alt="Dhruv Agritechnologies manufacturing facility"
             width={1400}
             height={1000}

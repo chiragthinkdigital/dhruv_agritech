@@ -1,4 +1,4 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 import Link from "next/link";
 
 const companyLinks = [
@@ -18,6 +18,7 @@ const resourceLinks = [
   {
     label: "Company profile",
     href: "/documents/dhruv-agritechnologies-company-brochure.pdf",
+    external: true,
   },
   { label: "Product catalogue", href: "/products" },
 ];
@@ -27,8 +28,8 @@ const socials = [
     label: "Facebook",
     href: "https://www.facebook.com/p/Dhruv-Agritechnologies-Pvt-Ltd-100064378770079/",
     icon: (
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-5 w-5">
-        <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46H15.2c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z" />
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M14 8h3V4h-3c-2.5 0-4 1.7-4 4v2H7v4h3v7h4v-7h3l.5-4H14V8z" />
       </svg>
     ),
   },
@@ -36,8 +37,10 @@ const socials = [
     label: "Instagram",
     href: "https://www.instagram.com/dhruvagritechlogies/",
     icon: (
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-5 w-5">
-        <path d="M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5V7c0-2.76-2.24-5-5-5H7Zm0 2h10c1.66 0 3 1.34 3 3v10c0 1.66-1.34 3-3 3H7c-1.66 0-3-1.34-3-3V7c0-1.66 1.34-3 3-3Zm11 1.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2ZM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z" />
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="4" y="4" width="16" height="16" rx="5" />
+        <circle cx="12" cy="12" r="3.5" />
+        <path d="M16.8 7.2h.01" />
       </svg>
     ),
   },
@@ -45,8 +48,9 @@ const socials = [
     label: "WhatsApp",
     href: "https://wa.me/918830026106",
     icon: (
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-5 w-5">
-        <path d="M12.04 2A9.9 9.9 0 0 0 3.5 16.9L2 22l5.23-1.37A9.92 9.92 0 1 0 12.04 2Zm0 1.8a8.12 8.12 0 0 1 6.96 12.34 8.1 8.1 0 0 1-11.2 2.5l-.4-.24-3.1.81.83-3.02-.26-.42A8.12 8.12 0 0 1 12.04 3.8Zm-3.43 3.86c-.22 0-.58.08-.88.41-.3.33-1.16 1.13-1.16 2.76 0 1.63 1.19 3.2 1.36 3.42.16.22 2.3 3.68 5.68 5.01 2.8 1.1 3.37.88 3.98.83.6-.06 1.95-.8 2.23-1.57.27-.77.27-1.43.19-1.57-.08-.14-.3-.22-.63-.39-.33-.16-1.95-.96-2.25-1.07-.3-.11-.52-.16-.74.17-.22.33-.85 1.07-1.05 1.29-.19.22-.38.25-.71.08-.33-.16-1.39-.51-2.65-1.63-.98-.87-1.64-1.95-1.84-2.28-.19-.33-.02-.5.15-.67.15-.15.33-.38.49-.58.17-.19.22-.33.33-.55.11-.22.06-.41-.03-.58-.08-.16-.74-1.79-1.02-2.45-.27-.65-.54-.56-.75-.56Z" />
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z" />
+        <path d="M9 9q0 5 6 6l1-1.5-2-1-1 .8q-1.5-.8-2.3-2.3l.8-1-1-2z" />
       </svg>
     ),
   },
@@ -54,8 +58,8 @@ const socials = [
     label: "LinkedIn",
     href: "https://www.linkedin.com/company/dhruv-agritechnologies/",
     icon: (
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-5 w-5">
-        <path d="M6.94 8.5A1.56 1.56 0 1 0 6.94 5.38a1.56 1.56 0 0 0 0 3.12ZM5.6 9.75h2.68V18.5H5.6V9.75Zm4.36 0h2.57v1.2h.04c.36-.68 1.23-1.4 2.54-1.4 2.72 0 3.22 1.79 3.22 4.12v4.83h-2.68v-4.28c0-1.02-.02-2.33-1.42-2.33-1.43 0-1.65 1.11-1.65 2.26v4.35H9.96V9.75Z" />
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M6 10v9M6 6h.01M11 19v-9M11 14q0-4 3.5-4t3.5 4v5" />
       </svg>
     ),
   },
@@ -63,34 +67,53 @@ const socials = [
     label: "YouTube",
     href: "https://youtube.com/@dhruv.agritech?si=u_T0pRVvI5vKlD8S",
     icon: (
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-5 w-5">
-        <path d="M23 12.3c0-2.3-.2-3.9-.5-5.1a2.9 2.9 0 0 0-2-2c-1.2-.3-3.4-.5-8.5-.5s-7.3.2-8.5.5a2.9 2.9 0 0 0-2 2C1.2 8.4 1 10 1 12.3c0 2.3.2 3.9.5 5.1.2 1 .9 1.7 2 2 1.2.3 3.4.5 8.5.5s7.3-.2 8.5-.5c1-.3 1.8-1 2-2 .3-1.2.5-2.8.5-5.1ZM9.7 15.5v-6.4l6.2 3.2-6.2 3.2Z" />
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="3" y="6" width="18" height="12" rx="4" />
+        <path d="M10 9.5l5 2.5-5 2.5z" />
       </svg>
     ),
   },
 ];
 
-function LinkList({
+function Wheat() {
+  return (
+    <svg viewBox="0 0 120 420" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" aria-hidden="true">
+      <path d="M58 420Q66 300 60 190M62 420Q70 300 62 190" />
+      {[0, 1, 2, 3, 4, 5, 6].map((i) => {
+        const y = 190 - i * 22;
+        return (
+          <g key={i}>
+            <path d={`M60 ${y}C34 ${y - 4} 32 ${y - 26} 40 ${y - 38}C54 ${y - 30} 62 ${y - 18} 60 ${y}ZM60 ${y}Q46 ${y - 16} 40 ${y - 38}L26 ${y - 72}`} />
+            <path d={`M61 ${y - 9}C87 ${y - 13} 89 ${y - 35} 81 ${y - 47}C67 ${y - 39} 59 ${y - 27} 61 ${y - 9}ZM61 ${y - 9}Q75 ${y - 25} 81 ${y - 47}L95 ${y - 81}`} />
+          </g>
+        );
+      })}
+      <path d="M61 340Q30 250 4 268Q34 262 61 372M61 340Q34 268 4 268" />
+      <path d="M62 300Q84 190 118 214Q88 204 63 332M62 300Q84 214 118 214" />
+    </svg>
+  );
+}
+
+function FooterLinks({
   title,
-  links,
+  items,
 }: {
   title: string;
-  links: { label: string; href: string }[];
+  items: { label: string; href: string; external?: boolean }[];
 }) {
   return (
     <div>
-      <p className="text-sm font-bold tracking-[0.16em] text-[var(--ink)] uppercase">
-        {title}
-      </p>
-      <ul className="mt-5 space-y-3">
-        {links.map((link) => (
-          <li key={link.label}>
-            <Link
-              href={link.href}
-              className="text-base text-[#355445] transition-colors hover:text-[var(--ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--mid)]"
-            >
-              {link.label}
-            </Link>
+      <h3>{title}</h3>
+      <ul>
+        {items.map((item) => (
+          <li key={item.label}>
+            {item.external ? (
+              <a href={item.href} target="_blank" rel="noopener noreferrer">
+                {item.label}
+              </a>
+            ) : (
+              <Link href={item.href}>{item.label}</Link>
+            )}
           </li>
         ))}
       </ul>
@@ -100,108 +123,132 @@ function LinkList({
 
 export default function Footer() {
   return (
-    <footer id="contact-details" className="relative overflow-hidden bg-white px-6 pt-20 pb-16 md:px-10 md:pt-28 md:pb-24">
-      <div className="absolute inset-x-0 bottom-0 top-1/2">
-        <Image
-          src="/images/footerbg.jpg"
-          alt=""
-          fill
-          className="object-cover object-center"
-          sizes="100vw"
-        />
+    <footer className="ft" id="contact-details">
+      <style>{css}</style>
+      <div className="ft-art" aria-hidden="true">
+        {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+          <Wheat key={i} />
+        ))}
       </div>
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-[linear-gradient(180deg,#ffffff_0%,#ffffff_40%,rgba(255,255,255,0.94)_48%,rgba(255,255,255,0.62)_56%,rgba(255,255,255,0.28)_68%,rgba(255,255,255,0.14)_100%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-1/2 z-[1] h-40 -translate-y-1/2 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.98)_0%,rgba(255,255,255,0.78)_28%,rgba(255,255,255,0.3)_58%,rgba(255,255,255,0)_80%)] blur-2xl"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-[52%] z-[1] h-56 -translate-y-1/2 bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,rgba(255,255,255,0.55)_35%,rgba(255,255,255,0.72)_50%,rgba(255,255,255,0.35)_65%,rgba(255,255,255,0)_100%)] blur-3xl"
-      />
-      <div className="relative z-10 mx-auto max-w-[1600px]">
-        <div className="grid gap-12 border-t border-[#0e3b2a]/12 pt-10 lg:grid-cols-[1.1fr_1fr_1fr_0.8fr_0.8fr]">
-          <div>
-            <Image
-              src="/images/logo.webp"
-              alt="Dhruv Agritechnologies Pvt. Ltd."
-              width={220}
-              height={64}
-              className="h-12 w-auto"
-            />
-            <p className="mt-6 max-w-sm text-base leading-relaxed text-[#355445]">
+      <div className="ft-wrap">
+        <div className="ft-top">
+          <h2>
+            Across borders, across seasons,
+            <br />
+            growing better.
+          </h2>
+          <div className="ft-social">
+            {socials.map((social) => (
+              <a
+                key={social.label}
+                href={social.href}
+                aria-label={social.label}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {social.icon}
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div className="ft-grid">
+          <div className="ft-brand">
+            <div className="ft-logo-panel">
+              <Image
+                src="/images/logo.webp"
+                alt="Dhruv Agritechnologies Pvt. Ltd."
+                width={160}
+                height={48}
+                className="ft-logo"
+              />
+            </div>
+            <p>
               An Indian crop nutrition manufacturer and a partner to agriculture
               worldwide.
             </p>
-            <div className="mt-8 flex items-center gap-3">
-              {socials.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  aria-label={social.label}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-[var(--deep)] shadow-[0_10px_24px_rgba(14,59,42,0.08)] backdrop-blur-sm transition-colors hover:bg-[var(--deep)] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--mid)]"
-                >
-                  {social.icon}
-                </a>
-              ))}
-            </div>
           </div>
 
-          <div>
-            <p className="text-sm font-bold tracking-[0.16em] text-[var(--ink)] uppercase">
-              Corporate Office
+          <FooterLinks title="Company" items={companyLinks} />
+
+          <FooterLinks title="Explore" items={[...exploreLinks, ...resourceLinks]} />
+
+          <div className="ft-contact">
+            <h3>Contact us</h3>
+            <p>
+              <a href="tel:+918830026106">+91 88300 26106</a>
+              <br />
+              <a href="mailto:dhruvagritechnologies@gmail.com">
+                dhruvagritechnologies@gmail.com
+              </a>
             </p>
-            <p className="mt-5 text-base leading-relaxed text-[#355445]">
+            <p>
+              <b>Corporate office</b>
+              <br />
               Dhruv Corporate Building, Gut No. 135, Near Vinchur Gavali Phata,
               Adgaon Sayyad Pimpri Road, Tal &amp; Dist. Nashik – 422003,
               Maharashtra, India.
             </p>
-            <p className="mt-8 text-sm font-bold tracking-[0.16em] text-[var(--ink)] uppercase">
-              Manufacturing Unit
-            </p>
-            <p className="mt-5 text-base leading-relaxed text-[#355445]">
+            <p>
+              <b>Manufacturing unit</b>
+              <br />
               Gut No. 466/A/3/12, MIDC Shinde, Naygaon Road, Nashik – 422102,
               Maharashtra, India.
             </p>
           </div>
-
-          <div>
-            <p className="text-sm font-bold tracking-[0.16em] text-[var(--ink)] uppercase">
-              Contact
-            </p>
-            <div className="mt-5 space-y-4 text-base leading-relaxed text-[#355445]">
-              <p>
-                <span className="block text-sm font-semibold text-[var(--ink)]">Phone</span>
-                <a href="tel:+918830026106" className="transition-colors hover:text-[var(--ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--mid)]">
-                  +91 88300 26106
-                </a>
-              </p>
-              <p>
-                <span className="block text-sm font-semibold text-[var(--ink)]">Email</span>
-                <a href="mailto:dhruvagritechnologies@gmail.com" className="break-words transition-colors hover:text-[var(--ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--mid)]">
-                  dhruvagritechnologies@gmail.com
-                </a>
-              </p>
-            </div>
-          </div>
-
-          <LinkList title="Company" links={companyLinks} />
-          <div className="space-y-10">
-            <LinkList title="Explore" links={exploreLinks} />
-            <LinkList title="Useful Resources" links={resourceLinks} />
-          </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-[#0e3b2a]/10 pt-6 text-sm text-[#355445] md:flex-row md:items-center md:justify-between">
-          <p>© 2026 Dhruv Agritechnologies Pvt. Ltd. All rights reserved.</p>
-          <p>Across borders, across seasons, growing better.</p>
+        <div className="ft-bar">
+          © 2026 Dhruv Agritechnologies Pvt. Ltd. All rights reserved. Designed by{" "}
+          <a href="https://thinkdigitalindia.in/" target="_blank" rel="noopener noreferrer">
+            Think Digital
+          </a>
         </div>
       </div>
     </footer>
   );
 }
+
+const css = `
+.ft{position:relative;overflow:hidden;background:#123404;color:#fff;font-size:16px;line-height:1.7}
+.ft *,.ft *::before,.ft *::after{box-sizing:border-box}
+.ft h2,.ft h3,.ft p,.ft ul,.ft li{margin:0;padding:0}
+.ft a{color:inherit;text-decoration:none;overflow-wrap:anywhere;word-break:break-word}
+.ft a:hover{color:#8fd46a}
+.ft a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.ft-art{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:flex-end;color:#fff;opacity:.11;pointer-events:none}
+.ft-art svg{width:13%;height:100%;flex:0 0 auto}
+.ft-art svg:nth-child(odd){transform:rotate(7deg)}
+.ft-art svg:nth-child(even){height:84%;transform:scaleX(-1) rotate(5deg)}
+.ft-wrap{position:relative;z-index:1;max-width:1600px;margin:0 auto;padding:0 clamp(20px,6vw,120px)}
+.ft-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px;padding:72px 0 48px;border-bottom:1px solid rgba(255,255,255,0.5)}
+.ft h2{font-size:clamp(30px,4.4vw,66px);font-weight:500;line-height:1.2;letter-spacing:-.01em;max-width:980px}
+.ft-social{display:flex;flex-wrap:wrap;gap:12px}
+.ft .ft-social a{display:grid;place-items:center;width:52px;height:52px;border-radius:5px;background:#2f9e06;color:#fff;flex:0 0 auto;transition:background-color .2s ease,color .2s ease}
+.ft .ft-social a:hover{background:#3fb514;color:#fff}
+.ft-social svg{width:26px;height:26px;display:block}
+.ft-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.5fr;gap:40px;padding:40px 0}
+.ft-logo-panel{display:inline-flex;align-items:center;justify-content:center;background:#fff;padding:10px 14px;border-radius:6px;margin-bottom:24px;max-width:100%}
+.ft-logo{display:block;width:160px;max-width:100%;height:auto}
+.ft-brand p{max-width:320px}
+.ft h3{font-size:24px;font-weight:600;margin-bottom:14px;line-height:1.25}
+.ft ul{list-style:none}
+.ft li{padding:4px 0}
+.ft-contact p{margin-bottom:16px}
+.ft-contact p:last-child{margin-bottom:0}
+.ft-contact b{font-weight:600;color:#fff}
+.ft-bar{border-top:1px solid rgba(255,255,255,0.2);padding:22px 0;text-align:center;font-size:14px;line-height:1.7}
+@media(max-width:1024px){
+.ft-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+.ft-art{opacity:.08}
+.ft-art svg{width:34%}
+.ft-art svg:nth-child(n+4){display:none}
+.ft-top{padding:44px 0 32px}
+.ft h2 br{display:none}
+.ft-grid{grid-template-columns:1fr;gap:28px 20px}
+.ft-brand,.ft-contact{grid-column:auto}
+.ft h3{font-size:20px}
+}
+`;
