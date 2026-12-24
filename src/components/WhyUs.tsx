@@ -90,8 +90,9 @@ export default function WhyUs() {
           className="pointer-events-none object-cover object-center opacity-80"
           sizes="100vw"
         />
-        <p className="relative z-10 mb-6 text-sm font-bold tracking-[0.2em] text-[var(--mid)] uppercase">
-          Why Dhruv AgriTech
+        <p className="relative z-10 mb-6 font-bold uppercase text-[var(--mid)]">
+          <span className="text-sm tracking-[0.2em]">Why </span>
+          <span className="text-xl tracking-[0.12em] md:text-3xl">Dhruv AgriTechnologies</span>
         </p>
         <h2 className="relative z-10 max-w-[1200px] text-[clamp(2rem,4.6vw,4.25rem)] font-medium leading-[1.12] tracking-[-0.02em]">
           {tokens.map((token, i) => (

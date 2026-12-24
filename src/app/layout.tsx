@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Lexend, Source_Sans_3 } from "next/font/google";
+import { Lato, Lexend, Nunito, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
 
 const lexend = Lexend({
@@ -12,6 +12,18 @@ const sourceSans3 = Source_Sans_3({
   subsets: ["latin"],
 });
 
+const lato = Lato({
+  variable: "--font-lato",
+  subsets: ["latin"],
+  weight: "900",
+});
+
+const nunito = Nunito({
+  variable: "--font-nunito",
+  subsets: ["latin"],
+  weight: ["400", "700"],
+});
+
 export const metadata: Metadata = {
   title: "Dhruv AgriTech | Crop Nutrition Manufacturer",
   description:
@@ -22,7 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${lexend.variable} ${sourceSans3.variable} h-full antialiased`}
+      className={`${lexend.variable} ${sourceSans3.variable} ${lato.variable} ${nunito.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>

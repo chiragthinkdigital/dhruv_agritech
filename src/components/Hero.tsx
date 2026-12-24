@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 
 const slides = [
   {
-    src: "/images/representation-ecology-sustainability.jpg",
+    src: "/images/hero1.jpg",
     alt: "Sustainable agriculture and healthy crop growth in the field",
   },
   {
@@ -54,15 +54,14 @@ export default function Hero() {
       <div className="absolute inset-0 bg-gradient-to-b from-[#0f2415]/55 via-transparent to-[#0f2415]/60" />
 
       <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center px-6 pt-24 text-center text-white">
-        <p className="mb-6 text-[12px] font-semibold tracking-[0.28em] uppercase text-white/80">
+        {/* <p className="mb-6 text-[12px] font-semibold tracking-[0.28em] uppercase text-white/80">
           Dhruv AgriTechnologies
-        </p>
+        </p> */}
         <h1 className="max-w-4xl text-balance text-4xl font-semibold leading-[1.12] tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
-          Advancing Crop Nutrition. Strengthening Agriculture Worldwide.
+            Dhruv AgriTechnologies
         </h1>
         <p className="mt-8 max-w-2xl text-pretty text-base leading-relaxed text-white/85 sm:text-lg md:text-xl">
-          Across borders, across seasons, united by the purpose of growing
-          better.
+          Smart Nutrition for Stronger Harvest
         </p>
       </div>
 

@@ -161,10 +161,6 @@ export default function Footer() {
             </div>
           </div>
 
-          <FooterLinks title="Company" items={companyLinks} />
-
-          <FooterLinks title="Explore" items={[...exploreLinks, ...resourceLinks]} />
-
           <div className="ft-contact">
             <h3>Contact us</h3>
             <p>
@@ -178,16 +174,20 @@ export default function Footer() {
               <b>Corporate office</b>
               <br />
               Dhruv Corporate Building, Gut No. 135, Near Vinchur Gavali Phata,
-              Adgaon Sayyad Pimpri Road, Tal &amp; Dist. Nashik – 422003,
+              Adgaon Sayyad Pimpri Road, Tal &amp; Dist. Nashik - 422003,
               Maharashtra, India.
             </p>
             <p>
               <b>Manufacturing unit</b>
               <br />
-              Gut No. 466/A/3/12, MIDC Shinde, Naygaon Road, Nashik – 422102,
+              Gut No. 466/A/3/12, MIDC Shinde, Naygaon Road, Nashik - 422102,
               Maharashtra, India.
             </p>
           </div>
+
+          <FooterLinks title="Company" items={companyLinks} />
+
+          <FooterLinks title="Explore" items={[...exploreLinks, ...resourceLinks]} />
         </div>
 
         <div className="ft-bar">
@@ -219,7 +219,7 @@ const css = `
 .ft .ft-social a{display:grid;place-items:center;width:52px;height:52px;border-radius:5px;background:#2f9e06;color:#fff;flex:0 0 auto;transition:background-color .2s ease,color .2s ease}
 .ft .ft-social a:hover{background:#3fb514;color:#fff}
 .ft-social svg{width:26px;height:26px;display:block}
-.ft-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.5fr;gap:40px;padding:40px 0}
+.ft-grid{display:grid;grid-template-columns:1.4fr 1.2fr .8fr .9fr;gap:clamp(28px,4vw,72px);padding:40px 0}
 .ft-logo-panel{display:inline-flex;align-items:center;justify-content:center;background:#fff;padding:10px 14px;border-radius:6px;margin-bottom:24px;max-width:100%}
 .ft-logo{display:block;width:160px;max-width:100%;height:auto}
 .ft-brand p{max-width:320px}

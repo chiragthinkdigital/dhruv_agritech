@@ -1,54 +1,23 @@
 ﻿"use client";
 
 import { useEffect, useRef } from "react";
+import styles from "./Stats.module.css";
 
 type Stat = {
   value: number;
   suffix: string;
   label: string;
   subLabel?: string;
-  iconPath: string;
+  icon: "bag" | "droplet" | "sprout" | "pin" | "handshake" | "globe";
 };
 
 const stats: Stat[] = [
-  {
-    value: 10500,
-    suffix: "",
-    label: "Metric tonnes per year",
-    subLabel: "Powder formulations",
-    iconPath: "M4 20h16M6 20l2-12h8l2 12M9 8V5h6v3",
-  },
-  {
-    value: 13500,
-    suffix: "",
-    label: "Kilolitres per year",
-    subLabel: "Liquid formulations",
-    iconPath: "M12 3C9 8 6 11 6 15a6 6 0 0012 0c0-4-3-7-6-12z",
-  },
-  {
-    value: 55000,
-    suffix: "+",
-    label: "Registered farmers",
-    iconPath: "M12 21V11M12 11C7 11 5 8 5 4c5 0 7 3 7 7zM12 14c5 0 7-3 7-7-5 0-7 3-7 7z",
-  },
-  {
-    value: 15,
-    suffix: "+",
-    label: "States covered",
-    iconPath: "M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11zM12 8a2 2 0 100 4 2 2 0 000-4z",
-  },
-  {
-    value: 1500,
-    suffix: "+",
-    label: "Registered partners",
-    iconPath: "M3 12l5-5 4 3 4-3 5 5-7 7-3-2-3 2z",
-  },
-  {
-    value: 12,
-    suffix: "+",
-    label: "Countries covered",
-    iconPath: "M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c-4 4-4 14 0 18M12 3c4 4 4 14 0 18",
-  },
+  { value: 10500, suffix: "", label: "Metric tonnes per year", subLabel: "Powder formulations", icon: "bag" },
+  { value: 13500, suffix: "", label: "Kilolitres per year", subLabel: "Liquid formulations", icon: "droplet" },
+  { value: 55000, suffix: "+", label: "Registered farmers", icon: "sprout" },
+  { value: 15, suffix: "+", label: "States covered", icon: "pin" },
+  { value: 1500, suffix: "+", label: "Registered partners", icon: "handshake" },
+  { value: 12, suffix: "+", label: "Countries covered", icon: "globe" },
 ];
 
 function formatNumber(value: number) {
@@ -102,64 +71,91 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
   }, [value, suffix]);
 
   return (
-    <span ref={ref} className="tabular-nums whitespace-nowrap">
+    <span ref={ref}>
       {formatNumber(value)}
       {suffix}
     </span>
   );
 }
 
-function StatIcon({ path, className }: { path: string; className: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <path d={path} />
-    </svg>
-  );
+function Icon({ name }: { name: Stat["icon"] }) {
+  const common = {
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.6,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    "aria-hidden": true as const,
+    className: styles.icon,
+  };
+
+  switch (name) {
+    case "bag":
+      return (
+        <svg {...common}>
+          <path d="M6 8h12l-1 12H7L6 8Z" />
+          <path d="M9 8V6a3 3 0 1 1 6 0v2" />
+        </svg>
+      );
+    case "droplet":
+      return (
+        <svg {...common}>
+          <path d="M12 3s-6 6.2-6 10a6 6 0 0 0 12 0c0-3.8-6-10-6-10Z" />
+        </svg>
+      );
+    case "sprout":
+      return (
+        <svg {...common}>
+          <path d="M12 21v-8" />
+          <path d="M12 13c-4.5 0-7-2.5-7-7 4.5 0 7 2.5 7 7Z" />
+          <path d="M12 15c4.5 0 7-2.5 7-7-4.5 0-7 2.5-7 7Z" />
+        </svg>
+      );
+    case "pin":
+      return (
+        <svg {...common}>
+          <path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10Z" />
+          <circle cx="12" cy="11" r="2.3" />
+        </svg>
+      );
+    case "handshake":
+      return (
+        <svg {...common}>
+          <path d="m8 12 2 2a1.5 1.5 0 0 0 2 0l1-1a1.5 1.5 0 0 1 2 0l2 2" />
+          <path d="m2 12 4-4 3 3 3-3 3 3 4-4 3 3-5 5-2-2-1 1a3 3 0 0 1-4 0l-1-1-2 2-5-5Z" />
+        </svg>
+      );
+    case "globe":
+      return (
+        <svg {...common}>
+          <circle cx="12" cy="12" r="8.5" />
+          <path d="M3.5 12h17" />
+          <path d="M12 3.5c2.5 2.5 4 5.2 4 8.5s-1.5 6-4 8.5c-2.5-2.5-4-5.2-4-8.5s1.5-6 4-8.5Z" />
+        </svg>
+      );
+  }
 }
 
 export default function Stats() {
   return (
-    <section className="bg-white" aria-label="Key figures">
-      <div className="mx-auto flex min-h-[460px] max-w-[1232px] items-center px-6 py-10" style={{ boxSizing: "border-box" }}>
-        <div className="grid w-full grid-cols-2 items-stretch gap-4 min-[1120px]:grid-cols-[repeat(auto-fit,minmax(165px,1fr))]">
+    <section className={styles.stats} aria-label="Key figures">
+      <div className={styles.container}>
+        <div className={styles.grid}>
           {stats.map((stat, index) => {
-            const dark = index % 2 === 1;
+            const odd = index % 2 === 0;
             return (
-              <article
-                key={`${stat.value}-${stat.label}`}
-                className={[
-                  "rounded-[18px] px-4 pb-10 pt-9 text-center",
-                  dark ? "bg-[#0f2a1d]" : "bg-[#e5f0d8]",
-                ].join(" ")}
-              >
-                <div className="flex justify-center">
-                  <StatIcon
-                    path={stat.iconPath}
-                    className={`h-9 w-9 ${dark ? "text-[#8cc63f]" : "text-[#1d7a46]"}`}
-                  />
-                </div>
-                <p
-                  className={`mt-6 font-heading text-[clamp(28px,8.5vw,36px)] font-semibold leading-[1.1] min-[768px]:text-[36px] ${dark ? "text-white" : "text-[#0f2a1d]"}`}
-                >
-                  <Counter value={stat.value} suffix={stat.suffix} />
-                </p>
-                <p className={`mt-[6px] text-[16px] leading-[1.35] ${dark ? "text-[#e3efe7]" : "text-[#33503f]"}`}>
-                  {stat.label}
-                </p>
-                {stat.subLabel ? (
-                  <p className={`mt-[2px] text-[15px] leading-[1.35] ${dark ? "text-[#a9c9b8]" : "text-[#4b6355]"}`}>
-                    {stat.subLabel}
+              <article key={stat.label} className={`${styles.panel} ${odd ? styles.panelOdd : styles.panelEven}`}>
+                <div className={styles.copy}>
+                  <p className={styles.number}>
+                    <Counter value={stat.value} suffix={stat.suffix} />
                   </p>
-                ) : null}
+                  <p className={styles.label}>{stat.label}</p>
+                  {stat.subLabel ? <p className={styles.sublabel}>{stat.subLabel}</p> : null}
+                </div>
+                <div className={styles.iconWrap}>
+                  <Icon name={stat.icon} />
+                </div>
               </article>
             );
           })}
@@ -168,4 +164,3 @@ export default function Stats() {
     </section>
   );
 }
-
