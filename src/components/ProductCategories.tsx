@@ -1,55 +1,25 @@
-﻿"use client";
+"use client";
 
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-const categories = [
-  {
-    name: "Micronutrient Fertilisers",
-    image: "/media/home-category-carousel/protinate.webp",
-    href: "/products?category=Micronutrient%20Fertilisers",
-  },
-  {
-    name: "Beneficial Elemental Fertiliser",
-    image: "/media/home-category-carousel/beeosa.webp",
-    href: "/products?category=Beneficial%20Elemental%20Fertiliser",
-  },
-  {
-    name: "Speciality NPK and Micronutrient Fertilizer",
-    image: "/media/home-category-carousel/ferrokopa.webp",
-    href: "/products?category=Speciality%20NPK%20and%20Micronutrient%20Fertilizer",
-  },
-  {
-    name: "Nutrient Based Plant Protector",
-    image: "/media/home-category-carousel/xantho.webp",
-    href: "/products?category=Nutrient%20Based%20Plant%20Protector",
-  },
-  {
-    name: "Biostimulant Series",
-    image: "/media/home-category-carousel/tripower.webp",
-    href: "/products?category=Biostimulant%20Series",
-  },
-  {
-    name: "Biofertilizers",
-    image: "/media/home-category-carousel/mycogold.webp",
-    href: "/products?category=Biofertilizers",
-  },
-  {
-    name: "Biopesticides",
-    image: "/media/home-category-carousel/himeta.webp",
-    href: "/products?category=Biopesticides",
-  },
-  {
-    name: "Adjuvant",
-    image: "/media/home-category-carousel/distributor.webp",
-    href: "/products?category=Adjuvant",
-  },
-  {
-    name: "Insecticides & Pesticides",
-    image: "/media/home-category-carousel/corasuper.webp",
-    href: "/products?category=Insecticides%20%26%20Pesticides",
-  },
+type Category = {
+  name: string;
+  href: string;
+  image: string;
+};
+
+const categories: Category[] = [
+  { name: "Micronutrient Fertilisers", href: "/products?category=Micronutrient%20Fertilisers", image: "/images/Micronutrient%20Fertilisers.jpg" },
+  { name: "Beneficial Elemental Fertiliser", href: "/products?category=Beneficial%20Elemental%20Fertiliser", image: "/images/Beneficial%20Elemental%20Fertiliser.jpg" },
+  { name: "Speciality NPK and Micronutrient Fertilizer", href: "/products?category=Speciality%20NPK%20and%20Micronutrient%20Fertilizer", image: "/images/Speciality%20NPK%20and%20Micronutrient%20Fertilizer.jpg" },
+  { name: "Nutrient Based Plant Protector", href: "/products?category=Nutrient%20Based%20Plant%20Protector", image: "/images/Nutrient%20Based%20Plant%20Protector.jpg" },
+  { name: "Biostimulant Series", href: "/products?category=Biostimulant%20Series", image: "/images/Biostimulant%20Series.jpg" },
+  { name: "Biofertilizers", href: "/products?category=Biofertilizers", image: "/images/Biofertilizers.jpg" },
+  { name: "Biopesticides", href: "/products?category=Biopesticides", image: "/images/Biopesticides.jpg" },
+  { name: "Adjuvant", href: "/products?category=Adjuvant", image: "/images/Adjuvant.jpg" },
+  { name: "Insecticides & Pesticides", href: "/products?category=Insecticides%20%26%20Pesticides", image: "/images/Insecticides%20%26%20Pesticides.jpg" },
 ];
 
 function getVisibleCount(width: number) {
@@ -258,7 +228,11 @@ export default function ProductCategories() {
                   href="/products"
                   className="inline-flex items-center gap-3 text-base font-semibold text-[var(--deep)] underline decoration-[var(--mid)]/40 underline-offset-4 transition-colors hover:text-[var(--mid)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--mid)]"
                 >
-                  Browse all products <span aria-hidden="true">â†—</span>
+                  Browse all products
+                  <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
                 </Link>
               </div>
             </div>
@@ -272,7 +246,9 @@ export default function ProductCategories() {
                 disabled={desktopActive ? !canPrev : !mobileCanPrev}
                 className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#0e3b2a]/20 bg-white text-[var(--ink)] transition-colors hover:bg-[var(--deep)] hover:text-white disabled:opacity-35 disabled:hover:bg-white disabled:hover:text-[var(--ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--mid)]"
               >
-                <span aria-hidden="true">â†</span>
+                <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="m15 18-6-6 6-6" />
+                </svg>
               </button>
               <button
                 type="button"
@@ -283,7 +259,9 @@ export default function ProductCategories() {
                 disabled={desktopActive ? !canNext : !mobileCanNext}
                 className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#0e3b2a]/20 bg-white text-[var(--ink)] transition-colors hover:bg-[var(--deep)] hover:text-white disabled:opacity-35 disabled:hover:bg-white disabled:hover:text-[var(--ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--mid)]"
               >
-                <span aria-hidden="true">â†’</span>
+                <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
               </button>
             </div>
           </div>
@@ -311,7 +289,7 @@ export default function ProductCategories() {
                         className="group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--mid)]"
                       >
                         <div
-                          className="flex items-end justify-center overflow-hidden rounded-[6px] bg-[linear-gradient(180deg,#F3F8EE_0%,#E7F1E3_100%)] p-6"
+                          className="relative overflow-hidden rounded-[6px] bg-[#E9F1E4]"
                           style={{
                             height: tall ? "clamp(13rem, 34vh, 26.5rem)" : "clamp(10rem, 24vh, 20rem)",
                             transition:
@@ -321,17 +299,18 @@ export default function ProductCategories() {
                           <Image
                             src={category.image}
                             alt={category.name}
-                            width={420}
-                            height={560}
-                            className="h-full w-auto max-h-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                            fill
+                            sizes="(max-width: 1100px) 50vw, 33vw"
+                            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                           />
+                          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b2a1d]/20 via-transparent to-transparent" />
                         </div>
                         <div className="mt-5">
                           <h3 className="font-heading text-[1.65rem] font-medium leading-tight tracking-[-0.02em] text-[var(--ink)]">
                             {category.name}
                           </h3>
                           <span className="mt-3 inline-flex items-center gap-2 text-[0.82rem] font-bold tracking-[0.12em] text-[var(--mid)] uppercase">
-                            Explore Products <span aria-hidden="true">â†—</span>
+                            Explore Products <svg aria-hidden="true" viewBox="0 0 24 24" className="ml-1 inline h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
                           </span>
                         </div>
                       </Link>
@@ -370,21 +349,22 @@ export default function ProductCategories() {
                   href={category.href}
                   className="group reveal w-[82%] flex-none snap-start focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--mid)] sm:w-[320px]"
                 >
-                  <div className="flex h-[320px] items-end justify-center overflow-hidden rounded-[6px] bg-[linear-gradient(180deg,#F3F8EE_0%,#E7F1E3_100%)] p-7">
+                  <div className="relative h-[320px] overflow-hidden rounded-[6px] bg-[#E9F1E4]">
                     <Image
                       src={category.image}
                       alt={category.name}
-                      width={420}
-                      height={560}
-                      className="h-full w-auto max-h-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                      fill
+                      sizes="(max-width: 640px) 82vw, 320px"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                     />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b2a1d]/20 via-transparent to-transparent" />
                   </div>
                   <div className="mt-6">
                     <h3 className="font-heading text-[1.65rem] font-medium leading-tight tracking-[-0.02em] text-[var(--ink)]">
                       {category.name}
                     </h3>
                     <span className="mt-3 inline-flex items-center gap-2 text-[0.82rem] font-bold tracking-[0.12em] text-[var(--mid)] uppercase">
-                      Explore Products <span aria-hidden="true">â†—</span>
+                      Explore Products <svg aria-hidden="true" viewBox="0 0 24 24" className="ml-1 inline h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
                     </span>
                   </div>
                 </Link>

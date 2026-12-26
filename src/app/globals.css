@@ -143,6 +143,33 @@ h6 {
   }
 }
 
+
+/* Category icon animations */
+.cat-icon .cat-float { transform-box: fill-box; transform-origin: center; animation: cat-float 4.5s ease-in-out infinite; }
+.cat-icon .cat-float-2 { animation-delay: .8s; animation-duration: 5.2s; }
+.cat-icon .cat-float-3 { animation-delay: 1.6s; animation-duration: 4.8s; }
+.cat-icon .cat-sway { transform-box: fill-box; transform-origin: 60px 92px; animation: cat-sway 4s ease-in-out infinite; }
+.cat-icon .cat-sway-alt { transform-box: fill-box; transform-origin: 60px 92px; animation: cat-sway 4.6s ease-in-out infinite reverse; }
+.cat-icon .cat-sparkle { transform-box: fill-box; transform-origin: center; animation: cat-sparkle 2.8s ease-in-out infinite; }
+.cat-icon .cat-orbit { transform-box: fill-box; transform-origin: 60px 60px; animation: cat-spin 14s linear infinite; }
+.cat-icon .cat-orbit-rev { transform-box: fill-box; transform-origin: 60px 60px; animation: cat-spin 18s linear infinite reverse; }
+.cat-icon .cat-pulse { transform-box: fill-box; transform-origin: 60px 60px; animation: cat-pulse 3.2s ease-in-out infinite; }
+.cat-icon .cat-draw { stroke-dasharray: 90; stroke-dashoffset: 90; animation: cat-draw 2.8s ease-in-out infinite; }
+.cat-icon .cat-ripple { transform-box: fill-box; transform-origin: 60px 84px; animation: cat-ripple 2.6s ease-out infinite; }
+.cat-icon .cat-ripple-delay { animation-delay: .9s; }
+.cat-icon .cat-drip { transform-box: fill-box; transform-origin: 60px 60px; animation: cat-drip 2.4s ease-in-out infinite; }
+.cat-icon .cat-nudge { transform-box: fill-box; transform-origin: center; animation: cat-nudge 2.2s ease-in-out infinite; }
+
+@keyframes cat-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes cat-sway { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes cat-sparkle { 0%,100% { opacity: .35; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.15); } }
+@keyframes cat-spin { to { transform: rotate(360deg); } }
+@keyframes cat-pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+@keyframes cat-draw { 0% { stroke-dashoffset: 90; opacity: .4; } 45%,70% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: -90; opacity: .4; } }
+@keyframes cat-ripple { 0% { transform: scaleX(.85); opacity: .15; } 50% { transform: scaleX(1); opacity: .7; } 100% { transform: scaleX(1.1); opacity: .15; } }
+@keyframes cat-drip { 0%,100% { transform: translateY(0); opacity: .7; } 50% { transform: translateY(4px); opacity: 1; } }
+@keyframes cat-nudge { 0%,100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
