@@ -24,10 +24,27 @@ export default function Hero() {
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (reduce.matches) return;
-    const id = window.setInterval(() => {
-      setActive((i) => (i + 1) % slides.length);
-    }, 4500);
-    return () => window.clearInterval(id);
+    let id: number | undefined;
+    let started = false;
+
+    const start = () => {
+      if (started) return;
+      started = true;
+      id = window.setInterval(() => {
+        setActive((i) => (i + 1) % slides.length);
+      }, 4500);
+    };
+
+    if ((window as Window & { __dhruvPreloaderDone?: boolean }).__dhruvPreloaderDone) {
+      start();
+    } else {
+      window.addEventListener("dhruv:preloader-done", start);
+    }
+
+    return () => {
+      window.removeEventListener("dhruv:preloader-done", start);
+      if (id !== undefined) window.clearInterval(id);
+    };
   }, []);
 
   return (

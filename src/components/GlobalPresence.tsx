@@ -8,6 +8,9 @@ import land110m from "world-atlas/land-110m.json";
 import world from "@svg-maps/world";
 import IndiaCropMap from "@/components/IndiaCropMap";
 
+type WorldLocation = { id: string; name: string; path: string };
+const worldLocations = world.locations as WorldLocation[];
+
 function ArrowIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-4 w-4" aria-hidden="true">
@@ -137,7 +140,7 @@ function WorldNetworkMap({
         aria-label="World map showing countries in Dhruv Agritechnologies network"
       >
         <rect x="0" y="0" width="1010" height="666" fill="#f6faf3" />
-        {world.locations.map((loc: any) => {
+        {worldLocations.map((loc) => {
           const isIndia = loc.id === "in";
           const isNetwork = globalCountryIds.has(loc.id);
           const name = isIndia ? "India" : (globalCountryNameById.get(loc.id) || loc.name);

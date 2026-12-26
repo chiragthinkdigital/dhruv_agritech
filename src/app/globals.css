@@ -42,6 +42,13 @@ body {
   overflow-x: clip;
 }
 
+html.preloader-lock,
+body.preloader-lock {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
 h1,
 h2,
 h3,

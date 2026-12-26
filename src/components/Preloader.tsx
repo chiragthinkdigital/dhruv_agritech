@@ -13,18 +13,56 @@ export default function Preloader() {
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const root = document.documentElement;
+    const body = document.body;
+    const prevHtmlOverflow = root.style.overflow;
+    const prevBodyOverflow = body.style.overflow;
+    const prevScrollRestoration = window.history.scrollRestoration;
 
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    window.history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
+    root.style.overflow = "hidden";
+    body.style.overflow = "hidden";
+    root.classList.add("preloader-lock");
+    body.classList.add("preloader-lock");
+
+    const blockScroll = (event: Event) => event.preventDefault();
+    const blockScrollKeys = (event: KeyboardEvent) => {
+      if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) {
+        event.preventDefault();
+      }
+    };
+
+    window.addEventListener("wheel", blockScroll, { passive: false });
+    window.addEventListener("touchmove", blockScroll, { passive: false });
+    window.addEventListener("keydown", blockScrollKeys);
+
     const timers: number[] = [];
+    let finished = false;
 
     const schedule = (fn: () => void, ms: number) => {
       timers.push(window.setTimeout(fn, ms));
     };
 
+    const unlock = () => {
+      root.style.overflow = prevHtmlOverflow;
+      body.style.overflow = prevBodyOverflow;
+      root.classList.remove("preloader-lock");
+      body.classList.remove("preloader-lock");
+      window.removeEventListener("wheel", blockScroll);
+      window.removeEventListener("touchmove", blockScroll);
+      window.removeEventListener("keydown", blockScrollKeys);
+      window.history.scrollRestoration = prevScrollRestoration;
+    };
+
     const finish = () => {
+      if (finished) return;
+      finished = true;
+      timers.forEach((t) => window.clearTimeout(t));
+      unlock();
+      (window as Window & { __dhruvPreloaderDone?: boolean }).__dhruvPreloaderDone = true;
+      window.dispatchEvent(new Event("dhruv:preloader-done"));
       setShow(false);
-      document.body.style.overflow = prevOverflow;
     };
 
     if (reduce) {
@@ -51,7 +89,7 @@ export default function Preloader() {
 
     return () => {
       timers.forEach((t) => window.clearTimeout(t));
-      document.body.style.overflow = prevOverflow;
+      unlock();
     };
   }, []);
 
