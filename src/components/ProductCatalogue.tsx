@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import {
+  useCallback,
   useEffect,
   useMemo,
   useRef,
@@ -122,39 +123,39 @@ function ProductCard({
     : product.applicationMethod || "Product details on request";
 
   return (
-    <article className="group flex min-w-0 flex-col overflow-hidden rounded-[24px] border border-[#0e3b2a]/10 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_48px_rgba(14,59,42,0.10)]">
+    <article className="group flex min-w-0 flex-col overflow-hidden rounded-[16px] border border-[#0e3b2a]/10 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_48px_rgba(14,59,42,0.10)] sm:rounded-[24px]">
       <button
         type="button"
         onClick={() => onSelect(product)}
         aria-label={`View ${product.displayName} product information`}
-        className="relative block aspect-[4/3.8] w-full overflow-hidden bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[var(--mid)]"
+        className="relative block aspect-square w-full overflow-hidden bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[var(--mid)] sm:aspect-[4/3.8]"
       >
         <Image
           src={product.image}
           alt={`Dhruv product packaging: ${product.displayName}`}
           fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-          className="object-contain p-7 transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
+          className="object-contain p-3 transition-transform duration-500 ease-out group-hover:scale-[1.04] sm:p-7"
         />
       </button>
-      <div className="flex flex-1 flex-col p-6">
-        <span className="text-[0.67rem] font-bold tracking-[0.14em] text-[var(--mid)] uppercase">
+      <div className="flex flex-1 flex-col p-3 sm:p-6">
+        <span className="truncate text-[0.58rem] font-bold tracking-[0.14em] text-[var(--mid)] uppercase sm:text-[0.67rem]">
           {product.category}
         </span>
-        <h3 className="mt-2 font-heading text-[1.35rem] font-medium leading-snug tracking-[-0.02em] text-[var(--ink)]">
+        <h3 className="mt-1.5 line-clamp-2 min-h-[2.4em] font-heading text-[0.9rem] font-medium leading-[1.2] tracking-[-0.02em] text-[var(--ink)] sm:mt-2 sm:min-h-0 sm:line-clamp-none sm:text-[1.35rem] sm:leading-snug">
           {product.displayName}
         </h3>
-        <p className="mt-2 text-[0.8rem] font-medium leading-relaxed text-[#5a7465]">
+        <p className="mt-1 line-clamp-1 min-h-[1.4em] text-[0.68rem] font-medium leading-[1.4] text-[#5a7465] sm:mt-2 sm:min-h-0 sm:line-clamp-none sm:text-[0.8rem] sm:leading-relaxed">
           {meta}
         </p>
-        <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-[#355445]">
+        <p className="hidden text-sm leading-relaxed text-[#355445] sm:mt-3 sm:line-clamp-3 sm:block">
           {product.description || "Contact Dhruv for more information about this product."}
         </p>
-        <div className="mt-6 flex flex-wrap items-center gap-3">
+        <div className="mt-auto flex flex-col gap-2 pt-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3 sm:pt-6">
           <button
             type="button"
             onClick={() => onSelect(product)}
-            className="inline-flex min-h-10 items-center gap-2 rounded-full bg-[var(--deep)] px-5 text-[0.72rem] font-bold tracking-[0.1em] text-white uppercase transition-colors hover:bg-[var(--mid)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--mid)]"
+            className="inline-flex min-h-9 w-full items-center justify-center gap-2 rounded-full bg-[var(--deep)] px-3 text-[0.62rem] font-bold tracking-[0.1em] text-white uppercase transition-colors hover:bg-[var(--mid)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--mid)] sm:min-h-10 sm:w-auto sm:px-5 sm:text-[0.72rem]"
           >
             View product <ArrowUpRight />
           </button>
@@ -162,7 +163,7 @@ function ProductCard({
             href={inquiryHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-10 items-center rounded-full border border-[#0e3b2a]/20 px-5 text-[0.72rem] font-bold tracking-[0.1em] text-[var(--deep)] uppercase transition-colors hover:border-[var(--deep)] hover:bg-[var(--cream)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--mid)]"
+            className="inline-flex min-h-9 w-full items-center justify-center rounded-full border border-[#0e3b2a]/20 px-3 text-[0.62rem] font-bold tracking-[0.1em] text-[var(--deep)] uppercase transition-colors hover:border-[var(--deep)] hover:bg-[var(--cream)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--mid)] sm:min-h-10 sm:w-auto sm:px-5 sm:text-[0.72rem]"
           >
             Inquiry
           </a>
@@ -333,6 +334,44 @@ export default function ProductCatalogue() {
     },
   );
   const [selected, setSelected] = useState<Product | null>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const chipRefs = useRef(new Map<string, HTMLButtonElement>());
+
+  const updateScrollEdges = useCallback(() => {
+    const scroller = scrollerRef.current;
+    if (!scroller) return;
+    setCanScrollLeft(scroller.scrollLeft > 4);
+    setCanScrollRight(
+      scroller.scrollLeft + scroller.clientWidth < scroller.scrollWidth - 4,
+    );
+  }, []);
+
+  useEffect(() => {
+    updateScrollEdges();
+    window.addEventListener("resize", updateScrollEdges);
+    return () => window.removeEventListener("resize", updateScrollEdges);
+  }, [category, updateScrollEdges]);
+
+  useEffect(() => {
+    const scroller = scrollerRef.current;
+    const chip = chipRefs.current.get(category);
+    if (!scroller || !chip || window.innerWidth >= 640) return;
+    const left =
+      chip.getBoundingClientRect().left -
+      scroller.getBoundingClientRect().left +
+      scroller.scrollLeft -
+      16;
+    scroller.scrollTo({
+      left: Math.max(0, left),
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
+    });
+    const id = window.setTimeout(updateScrollEdges, 350);
+    return () => window.clearTimeout(id);
+  }, [category, updateScrollEdges]);
 
   useEffect(() => {
     const onOpen = (event: Event) => {
@@ -377,7 +416,7 @@ export default function ProductCatalogue() {
     <section
       id="products-catalogue"
       aria-labelledby="catalogue-heading"
-      className="scroll-mt-24 bg-[#E7F9D6] px-6 py-20 md:px-10 md:py-28"
+      className="scroll-mt-24 bg-[#E7F9D6] px-4 py-16 md:px-10 md:py-28"
     >
       <div className="mx-auto w-full max-w-[1600px]">
         <div className="max-w-3xl">
@@ -430,28 +469,42 @@ export default function ProductCatalogue() {
           </a>
         </div>
 
-        <div
-          className="mt-5 flex flex-wrap gap-2.5"
-          aria-label="Filter products by range"
-        >
-          {filterOptions.map((name) => {
-            const active = category === name;
-            return (
-              <button
-                key={name}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setCategory(name)}
-                className={`min-h-[39px] rounded-full border px-4 py-2 text-xs transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mid)] ${
-                  active
-                    ? "border-[var(--deep)] bg-[var(--deep)] text-white"
-                    : "border-[#0e3b2a]/15 bg-white text-[#47554a] hover:border-[var(--deep)] hover:text-[var(--deep)]"
-                }`}
-              >
-                {name}
-              </button>
-            );
-          })}
+        <div className="relative mt-5">
+          <div
+            ref={scrollerRef}
+            onScroll={updateScrollEdges}
+            className="-mx-4 flex snap-x snap-mandatory gap-2 overflow-x-auto px-4 pb-3 [scrollbar-color:var(--mid)_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[var(--mid)] [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-track]:bg-[#0e3b2a]/10 sm:mx-0 sm:flex-wrap sm:gap-2.5 sm:overflow-visible sm:px-0 sm:pb-0"
+            aria-label="Filter products by range"
+          >
+            {filterOptions.map((name) => {
+              const active = category === name;
+              return (
+                <button
+                  key={name}
+                  ref={(el) => {
+                    if (el) chipRefs.current.set(name, el);
+                    else chipRefs.current.delete(name);
+                  }}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setCategory(name)}
+                  className={`min-h-[39px] shrink-0 snap-start whitespace-nowrap rounded-full border px-4 py-2 text-xs transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mid)] ${
+                    active
+                      ? "border-[var(--deep)] bg-[var(--deep)] text-white"
+                      : "border-[#0e3b2a]/15 bg-white text-[#47554a] hover:border-[var(--deep)] hover:text-[var(--deep)]"
+                  }`}
+                >
+                  {name}
+                </button>
+              );
+            })}
+          </div>
+          {canScrollLeft && (
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-[#E7F9D6] to-transparent sm:hidden" />
+          )}
+          {canScrollRight && (
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#E7F9D6] to-transparent sm:hidden" />
+          )}
         </div>
 
         <p className="mt-6 text-xs text-[#627265]" role="status">
@@ -478,7 +531,7 @@ export default function ProductCatalogue() {
             </button>
           </div>
         ) : grouped ? (
-          <div className="mt-3 grid gap-12 md:gap-16">
+          <div className="mt-3 grid gap-10 md:gap-16">
             {groups.map((group) => (
               <section
                 key={group.name}
@@ -490,7 +543,7 @@ export default function ProductCatalogue() {
                 >
                   {group.name}
                 </h2>
-                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
                   {group.items.map((product) => (
                     <ProductCard
                       key={product.id}
@@ -503,7 +556,7 @@ export default function ProductCatalogue() {
             ))}
           </div>
         ) : (
-          <div className="mt-3 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="mt-3 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
             {filtered.map((product) => (
               <ProductCard
                 key={product.id}
