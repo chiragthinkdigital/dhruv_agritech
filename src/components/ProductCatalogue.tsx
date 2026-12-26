@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import {
-  useCallback,
   useEffect,
   useMemo,
   useRef,
@@ -334,25 +333,8 @@ export default function ProductCatalogue() {
     },
   );
   const [selected, setSelected] = useState<Product | null>(null);
-  const [canScrollLeft, setCanScrollLeft] = useState(false);
-  const [canScrollRight, setCanScrollRight] = useState(false);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const chipRefs = useRef(new Map<string, HTMLButtonElement>());
-
-  const updateScrollEdges = useCallback(() => {
-    const scroller = scrollerRef.current;
-    if (!scroller) return;
-    setCanScrollLeft(scroller.scrollLeft > 4);
-    setCanScrollRight(
-      scroller.scrollLeft + scroller.clientWidth < scroller.scrollWidth - 4,
-    );
-  }, []);
-
-  useEffect(() => {
-    updateScrollEdges();
-    window.addEventListener("resize", updateScrollEdges);
-    return () => window.removeEventListener("resize", updateScrollEdges);
-  }, [category, updateScrollEdges]);
 
   useEffect(() => {
     const scroller = scrollerRef.current;
@@ -369,9 +351,7 @@ export default function ProductCatalogue() {
         ? "auto"
         : "smooth",
     });
-    const id = window.setTimeout(updateScrollEdges, 350);
-    return () => window.clearTimeout(id);
-  }, [category, updateScrollEdges]);
+  }, [category]);
 
   useEffect(() => {
     const onOpen = (event: Event) => {
@@ -469,42 +449,33 @@ export default function ProductCatalogue() {
           </a>
         </div>
 
-        <div className="relative mt-5">
-          <div
-            ref={scrollerRef}
-            onScroll={updateScrollEdges}
-            className="-mx-4 flex snap-x snap-mandatory gap-2 overflow-x-auto px-4 pb-3 [scrollbar-color:var(--mid)_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[var(--mid)] [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-track]:bg-[#0e3b2a]/10 sm:mx-0 sm:flex-wrap sm:gap-2.5 sm:overflow-visible sm:px-0 sm:pb-0"
-            aria-label="Filter products by range"
-          >
-            {filterOptions.map((name) => {
-              const active = category === name;
-              return (
-                <button
-                  key={name}
-                  ref={(el) => {
-                    if (el) chipRefs.current.set(name, el);
-                    else chipRefs.current.delete(name);
-                  }}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => setCategory(name)}
-                  className={`min-h-[39px] shrink-0 snap-start whitespace-nowrap rounded-full border px-4 py-2 text-xs transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mid)] ${
-                    active
-                      ? "border-[var(--deep)] bg-[var(--deep)] text-white"
-                      : "border-[#0e3b2a]/15 bg-white text-[#47554a] hover:border-[var(--deep)] hover:text-[var(--deep)]"
-                  }`}
-                >
-                  {name}
-                </button>
-              );
-            })}
-          </div>
-          {canScrollLeft && (
-            <div className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-[#E7F9D6] to-transparent sm:hidden" />
-          )}
-          {canScrollRight && (
-            <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#E7F9D6] to-transparent sm:hidden" />
-          )}
+        <div
+          ref={scrollerRef}
+          className="-mx-4 mt-5 flex snap-x snap-mandatory gap-2 overflow-x-auto px-4 pb-3 [scrollbar-color:var(--mid)_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[var(--mid)] [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-track]:bg-[#0e3b2a]/10 sm:mx-0 sm:flex-wrap sm:gap-2.5 sm:overflow-visible sm:px-0 sm:pb-0"
+          aria-label="Filter products by range"
+        >
+          {filterOptions.map((name) => {
+            const active = category === name;
+            return (
+              <button
+                key={name}
+                ref={(el) => {
+                  if (el) chipRefs.current.set(name, el);
+                  else chipRefs.current.delete(name);
+                }}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setCategory(name)}
+                className={`min-h-[39px] shrink-0 snap-start whitespace-nowrap rounded-full border px-4 py-2 text-xs transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mid)] ${
+                  active
+                    ? "border-[var(--deep)] bg-[var(--deep)] text-white"
+                    : "border-[#0e3b2a]/15 bg-white text-[#47554a] hover:border-[var(--deep)] hover:text-[var(--deep)]"
+                }`}
+              >
+                {name}
+              </button>
+            );
+          })}
         </div>
 
         <p className="mt-6 text-xs text-[#627265]" role="status">
