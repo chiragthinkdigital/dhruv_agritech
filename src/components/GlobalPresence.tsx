@@ -1,15 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { geoGraticule10, geoOrthographic, geoPath } from "d3-geo";
 import { feature } from "topojson-client";
 import land110m from "world-atlas/land-110m.json";
-import world from "@svg-maps/world";
 import IndiaCropMap from "@/components/IndiaCropMap";
-
-type WorldLocation = { id: string; name: string; path: string };
-const worldLocations = world.locations as WorldLocation[];
 
 function ArrowIcon() {
   return (
@@ -34,8 +30,6 @@ const globalCountries = [
 ] as const;
 
 type GlobalCountry = (typeof globalCountries)[number];
-const globalCountryIds = new Set<string>(globalCountries.map((c) => c.id));
-const globalCountryNameById = new Map<string, string>(globalCountries.map((c) => [c.id, c.name]));
 
 const indiaStates = [
   "Himachal Pradesh",
@@ -124,59 +118,7 @@ const routes = indiaPoint
     ]
   : [];
 
-function WorldNetworkMap({
-  activeCountry,
-  onActiveCountryChange,
-}: {
-  activeCountry: string | null;
-  onActiveCountryChange: (name: string | null) => void;
-}) {
-  return (
-    <div className="w-full">
-      <svg
-        viewBox={world.viewBox}
-        className="block h-auto w-full"
-        role="img"
-        aria-label="World map showing countries in Dhruv Agritechnologies network"
-      >
-        <rect x="0" y="0" width="1010" height="666" fill="#f6faf3" />
-        {worldLocations.map((loc) => {
-          const isIndia = loc.id === "in";
-          const isNetwork = globalCountryIds.has(loc.id);
-          const name = isIndia ? "India" : (globalCountryNameById.get(loc.id) || loc.name);
-          const active = activeCountry === name;
-          const interactive = isIndia || isNetwork;
-          let fill = "#e7eee4";
-          if (isIndia) fill = active ? "#1f6a45" : "#2f7a52";
-          else if (isNetwork) fill = active ? "#9ec779" : "#b9d98a";
-          const stroke = isIndia ? "#1a5a3d" : isNetwork ? (active ? "#5f8f45" : "#8fb56a") : "#d7dfd2";
-          return (
-            <path
-              key={loc.id}
-              d={loc.path}
-              fill={fill}
-              stroke={stroke}
-              strokeWidth={isIndia || active ? 0.9 : 0.45}
-              style={{ transition: "fill 180ms ease, stroke 180ms ease", cursor: interactive ? "pointer" : "default" }}
-              onMouseEnter={() => interactive && onActiveCountryChange(name)}
-              onMouseLeave={() => interactive && onActiveCountryChange(null)}
-              onFocus={() => interactive && onActiveCountryChange(name)}
-              onBlur={() => interactive && onActiveCountryChange(null)}
-              tabIndex={interactive ? 0 : -1}
-              role={interactive ? "button" : undefined}
-              aria-label={interactive ? `${name}, network country` : undefined}
-              aria-pressed={interactive ? active : undefined}
-            />
-          );
-        })}
-      </svg>
-      <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 px-1 text-sm text-[#355445]">
-        <span className="inline-flex items-center gap-2"><span className="h-3 w-3 rounded-sm bg-[#2f7a52]" aria-hidden="true" />India</span>
-        <span className="inline-flex items-center gap-2"><span className="h-3 w-3 rounded-sm bg-[#b9d98a] border border-[#8fb56a]" aria-hidden="true" />Countries in our network</span>
-      </div>
-    </div>
-  );
-}
+
 
 export default function GlobalPresence() {
   const [activeIndiaState, setActiveIndiaState] = useState<string | null>(null);
@@ -332,7 +274,17 @@ export default function GlobalPresence() {
               <div className="mb-4 px-1">
                 <p className="font-heading text-xl font-medium tracking-[-0.02em] text-[var(--ink)] sm:text-2xl">Network across the world</p>
               </div>
-              <WorldNetworkMap activeCountry={activeCountry} onActiveCountryChange={setActiveCountry} />
+              <video
+                className="block aspect-[16/9] h-auto w-full rounded-2xl object-cover"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-label="Global presence network video"
+              >
+                <source src="/videos/global%20presence.mp4" type="video/mp4" />
+              </video>
             </div>
             <article className="reveal rounded-[28px] border border-[#0e3b2a]/10 bg-white p-8">
               <p className="text-sm font-bold tracking-[0.16em] text-[var(--mid)] uppercase">Countries in our network</p>
