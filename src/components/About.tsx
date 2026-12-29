@@ -30,14 +30,18 @@ Dhruv Agritechnologies Pvt. Ltd. is a research-driven agricultural solutions com
           </Link>
         </div>
 
-        <div className="reveal relative order-1 overflow-hidden rounded-[40px] bg-[var(--cream)] shadow-[0_24px_70px_rgba(14,59,42,0.1)] lg:order-2">
+        <div className="reveal home-media-card relative order-1 overflow-hidden rounded-[40px] bg-[var(--cream)] shadow-[0_24px_70px_rgba(14,59,42,0.1)] lg:order-2">
           <Image
             src="/media/company/manufacturing-hero-building2.jpg"
             alt="Dhruv Agritechnologies manufacturing facility"
             width={1400}
             height={1000}
-            className="h-full w-full object-cover"
+            className="home-media-img h-full w-full object-cover"
             sizes="(max-width: 1024px) 100vw, 50vw"
+          />
+          <span
+            aria-hidden="true"
+            className="home-media-sheen pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--deep)]/30 via-transparent to-transparent opacity-0"
           />
         </div>
       </div>

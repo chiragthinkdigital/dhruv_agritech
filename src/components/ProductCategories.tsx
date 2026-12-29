@@ -2,24 +2,123 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type SVGProps } from "react";
 
 type Category = {
   name: string;
   href: string;
   image: string;
+  Icon: (props: SVGProps<SVGSVGElement>) => React.JSX.Element;
 };
 
+type IconProps = SVGProps<SVGSVGElement>;
+
+function FlaskConicalIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" />
+      <path d="M6.453 15h11.094" />
+      <path d="M8.5 2h7" />
+    </svg>
+  );
+}
+function SproutIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <path d="M7 20h10" />
+      <path d="M10 20c5.5-2.5.8-6.4 3-10" />
+      <path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z" />
+      <path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z" />
+    </svg>
+  );
+}
+function LayersIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+      <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+      <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+    </svg>
+  );
+}
+function ShieldCheckIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+      <path d="m9 12 2 2 4-4" />
+    </svg>
+  );
+}
+function Flower2Icon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1" />
+      <circle cx="12" cy="8" r="2" />
+      <path d="M12 10v12" />
+      <path d="M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z" />
+      <path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z" />
+    </svg>
+  );
+}
+function LeafIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+      <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+    </svg>
+  );
+}
+function BugIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <path d="m8 2 1.88 1.88" />
+      <path d="M14.12 3.88 16 2" />
+      <path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1" />
+      <path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6" />
+      <path d="M12 20v-9" />
+      <path d="M6.53 9C4.6 8.8 3 7.1 3 5" />
+      <path d="M6 13H2" />
+      <path d="M3 21c0-2.1 1.7-3.9 3.8-4" />
+      <path d="M20.97 5c0 2.1-1.6 3.8-3.5 4" />
+      <path d="M22 13h-4" />
+      <path d="M17.2 17c2.1.1 3.8 1.9 3.8 4" />
+    </svg>
+  );
+}
+function DropletsIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z" />
+      <path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97" />
+    </svg>
+  );
+}
+function ShieldIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+    </svg>
+  );
+}
+function ArrowUpRightIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <path d="M7 7h10v10" />
+      <path d="M7 17 17 7" />
+    </svg>
+  );
+}
+
 const categories: Category[] = [
-  { name: "Micronutrient Fertilisers", href: "/products?category=Micronutrient%20Fertilisers", image: "/images/Micronutrient%20Fertilisers.jpg" },
-  { name: "Beneficial Elemental Fertiliser", href: "/products?category=Beneficial%20Elemental%20Fertiliser", image: "/images/Beneficial%20Elemental%20Fertiliser.jpg" },
-  { name: "Speciality NPK and Micronutrient Fertilizer", href: "/products?category=Speciality%20NPK%20and%20Micronutrient%20Fertilizer", image: "/images/Speciality%20NPK%20and%20Micronutrient%20Fertilizer.jpg" },
-  { name: "Nutrient Based Plant Protector", href: "/products?category=Nutrient%20Based%20Plant%20Protector", image: "/images/Nutrient%20Based%20Plant%20Protector.jpg" },
-  { name: "Biostimulant Series", href: "/products?category=Biostimulant%20Series", image: "/images/Biostimulant%20Series.jpg" },
-  { name: "Biofertilizers", href: "/products?category=Biofertilizers", image: "/images/Biofertilizers.jpg" },
-  { name: "Biopesticides", href: "/products?category=Biopesticides", image: "/images/Biopesticides.jpg" },
-  { name: "Adjuvant", href: "/products?category=Adjuvant", image: "/images/Adjuvant.jpg" },
-  { name: "Insecticides & Pesticides", href: "/products?category=Insecticides%20%26%20Pesticides", image: "/images/Insecticides%20%26%20Pesticides.jpg" },
+  { name: "Micronutrient Fertilisers", href: "/products?category=Micronutrient%20Fertilisers", image: "/images/Micronutrient%20Fertilisers.jpg", Icon: FlaskConicalIcon },
+  { name: "Beneficial Elemental Fertiliser", href: "/products?category=Beneficial%20Elemental%20Fertiliser", image: "/images/Beneficial%20Elemental%20Fertiliser.jpg", Icon: SproutIcon },
+  { name: "Speciality NPK and Micronutrient Fertilizer", href: "/products?category=Speciality%20NPK%20and%20Micronutrient%20Fertilizer", image: "/images/Speciality%20NPK%20and%20Micronutrient%20Fertilizer.jpg", Icon: LayersIcon },
+  { name: "Nutrient Based Plant Protector", href: "/products?category=Nutrient%20Based%20Plant%20Protector", image: "/images/Nutrient%20Based%20Plant%20Protector.jpg", Icon: ShieldCheckIcon },
+  { name: "Biostimulant Series", href: "/products?category=Biostimulant%20Series", image: "/images/Biostimulant%20Series.jpg", Icon: Flower2Icon },
+  { name: "Biofertilizers", href: "/products?category=Biofertilizers", image: "/images/Biofertilizers.jpg", Icon: LeafIcon },
+  { name: "Biopesticides", href: "/products?category=Biopesticides", image: "/images/Biopesticides.jpg", Icon: BugIcon },
+  { name: "Adjuvant", href: "/products?category=Adjuvant", image: "/images/Adjuvant.jpg", Icon: DropletsIcon },
+  { name: "Insecticides & Pesticides", href: "/products?category=Insecticides%20%26%20Pesticides", image: "/images/Insecticides%20%26%20Pesticides.jpg", Icon: ShieldIcon },
 ];
 
 function getVisibleCount(width: number) {
@@ -164,23 +263,28 @@ export default function ProductCategories() {
               >
                 <Link
                   href={category.href}
-                  className="group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--mid)]"
+                  className="pc-card group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--mid)]"
                 >
-                  <div className="relative mx-auto aspect-square w-full max-w-[200px] overflow-hidden rounded-full bg-[#E9F1E4] ring-1 ring-[#0e3b2a]/10 sm:max-w-[220px]">
-                    <Image
-                      src={category.image}
-                      alt={category.name}
-                      fill
-                      sizes="220px"
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                    />
+                  <div className="pc-art">
+                    <div className="pc-photo">
+                      <Image
+                        src={category.image}
+                        alt={category.name}
+                        fill
+                        sizes="220px"
+                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                      />
+                    </div>
+                    <span className="pc-icon" aria-hidden="true">
+                      <category.Icon width={24} height={24} />
+                    </span>
                   </div>
-                  <div className="mt-5 text-center">
+                  <div className="mt-4 text-center">
                     <h3 className="font-heading text-[1.65rem] font-medium leading-tight tracking-[-0.02em] text-[var(--ink)]">
                       {category.name}
                     </h3>
                     <span className="mt-3 inline-flex items-center gap-2 text-[0.82rem] font-bold tracking-[0.12em] text-[var(--mid)] uppercase">
-                      Explore Products <svg aria-hidden="true" viewBox="0 0 24 24" className="ml-1 inline h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+                      Explore Products <ArrowUpRightIcon width={14} height={14} />
                     </span>
                   </div>
                 </Link>

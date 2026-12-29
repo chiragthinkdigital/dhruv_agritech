@@ -531,8 +531,9 @@ export default function AboutUs() {
               Discover our journey <ArrowIcon />
             </a>
           </div>
-          <div className="reveal relative overflow-hidden rounded-[36px] shadow-[0_24px_70px_rgba(14,59,42,0.10)]">
-            <Image src="/media/company/neofert-laboratory-2023.jpg" alt="Dhruv laboratory equipment used for agricultural product testing" width={1400} height={1000} className="h-full w-full object-cover" sizes="(max-width: 1024px) 100vw, 50vw" />
+          <div className="reveal home-media-card relative overflow-hidden rounded-[36px] shadow-[0_24px_70px_rgba(14,59,42,0.10)]">
+            <Image src="/media/company/neofert-laboratory-2023.jpg" alt="Dhruv laboratory equipment used for agricultural product testing" width={1400} height={1000} className="home-media-img h-full w-full object-cover" sizes="(max-width: 1024px) 100vw, 50vw" />
+            <span aria-hidden="true" className="home-media-sheen pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--deep)]/30 via-transparent to-transparent opacity-0" />
             <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-[#0b2a1d]/70 to-transparent px-6 py-6 text-white">
               <p className="text-sm font-medium">Laboratory &amp; Research · Nashik</p>
             </div>
@@ -542,8 +543,9 @@ export default function AboutUs() {
 
       <section id="our-facilities" className="px-6 py-20 md:px-10 md:py-28">
         <div className="mx-auto grid max-w-[1600px] gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
-          <div className="reveal relative overflow-hidden rounded-[36px] shadow-[0_24px_70px_rgba(14,59,42,0.10)]">
-            <Image src="/media/company/neofert-production-2023.jpg" alt="Production equipment at Dhruv's manufacturing facility" width={1400} height={1000} className="h-full w-full object-cover" sizes="(max-width: 1024px) 100vw, 50vw" />
+          <div className="reveal home-media-card relative overflow-hidden rounded-[36px] shadow-[0_24px_70px_rgba(14,59,42,0.10)]">
+            <Image src="/media/company/neofert-production-2023.jpg" alt="Production equipment at Dhruv's manufacturing facility" width={1400} height={1000} className="home-media-img h-full w-full object-cover" sizes="(max-width: 1024px) 100vw, 50vw" />
+            <span aria-hidden="true" className="home-media-sheen pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--deep)]/30 via-transparent to-transparent opacity-0" />
           </div>
           <div className="reveal">
             <p className="text-sm font-bold tracking-[0.2em] text-[var(--mid)] uppercase">Inside Dhruv</p>

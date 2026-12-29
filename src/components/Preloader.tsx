@@ -6,12 +6,23 @@ type Phase = "welcome" | "to" | "brand" | "exit";
 
 const welcomes = ["नमस्कार", "स्वागत", "Welcome"];
 
+const PRELOADER_KEY = "dhruv-preloader-seen";
+
 export default function Preloader() {
-  const [show, setShow] = useState(true);
+  const [show, setShow] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return window.sessionStorage.getItem(PRELOADER_KEY) !== "1";
+  });
   const [phase, setPhase] = useState<Phase>("welcome");
   const [welcomeIndex, setWelcomeIndex] = useState(0);
 
   useEffect(() => {
+    if (!show) {
+      (window as Window & { __dhruvPreloaderDone?: boolean }).__dhruvPreloaderDone = true;
+      window.dispatchEvent(new Event("dhruv:preloader-done"));
+      return;
+    }
+
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const root = document.documentElement;
     const body = document.body;
@@ -60,6 +71,7 @@ export default function Preloader() {
       finished = true;
       timers.forEach((t) => window.clearTimeout(t));
       unlock();
+      window.sessionStorage.setItem(PRELOADER_KEY, "1");
       (window as Window & { __dhruvPreloaderDone?: boolean }).__dhruvPreloaderDone = true;
       window.dispatchEvent(new Event("dhruv:preloader-done"));
       setShow(false);
@@ -91,7 +103,7 @@ export default function Preloader() {
       timers.forEach((t) => window.clearTimeout(t));
       unlock();
     };
-  }, []);
+  }, [show]);
 
   if (!show) return null;
 

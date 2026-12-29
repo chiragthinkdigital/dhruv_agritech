@@ -283,7 +283,7 @@ export default function GlobalPresence() {
                 preload="metadata"
                 aria-label="Global presence network video"
               >
-                <source src="/videos/global%20presence.mp4" type="video/mp4" />
+                <source src="/videos/globalpresence.mp4" type="video/mp4" />
               </video>
             </div>
             <article className="reveal rounded-[28px] border border-[#0e3b2a]/10 bg-white p-8">
