@@ -9,7 +9,7 @@ const navLinks = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about-us" },
   { label: "Products", href: "/products" },
-  { label: "News", href: "/whats-new" },
+  { label: "Dhruv News", href: "/whats-new" },
   { label: "Global Presence", href: "/global-presence" },
   { label: "Technology", href: "/technology" },
   { label: "Contact", href: "/contact" },
