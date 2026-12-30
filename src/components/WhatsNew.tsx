@@ -1,6 +1,6 @@
 ﻿import Image from "next/image";
 import Link from "next/link";
-import BrcSpotlightGallery from "@/components/BrcSpotlightGallery";
+import FeaturedEventCarousel from "@/components/FeaturedEventCarousel";
 import ImpactCounter from "@/components/ImpactCounter";
 
 function ArrowIcon() {
@@ -11,12 +11,11 @@ function ArrowIcon() {
   );
 }
 
-const brcImages = [
-  { src: "/media/company/brc-2026/award-presentation.jpg", alt: "Award presentation at the 4th BRAND R.Comm Agriculture Summit & Awards 2026", caption: "A moment of recognition" },
-  { src: "/media/company/brc-2026/book-launch.jpg", alt: "Group photograph at The Snail Show Coffee Table Book launch at BRAND R.COMM 2026", caption: "Celebrating leadership and legacy" },
-  { src: "/media/company/brc-2026/panel-discussion.jpg", alt: "Speaker participating in an agricultural industry panel discussion at BRAND R.COMM 2026", caption: "Shaping the future of crop nutrition" },
-  { src: "/media/company/brc-2026/event-memento.jpg", alt: "Presentation of a commemorative memento at the agriculture summit", caption: "Celebrating industry collaboration" },
-];
+const brcSpotlightImage = {
+  src: "/media/company/brc-2026/award-presentation.jpg",
+  alt: "Award presentation at the 4th BRAND R.Comm Agriculture Summit & Awards 2026",
+  caption: "A moment of recognition",
+};
 
 const aimImages = [
   { src: "/media/company/aim-b2b-conclave-2026-1916.jpg", alt: "Dhruv Agritechnologies exhibition booth showcasing crop nutrition and agricultural solutions at AIM B2B Conclave 2026" },
@@ -125,7 +124,7 @@ export default function WhatsNew() {
             <span className="text-[#5a6f61]">04 December 2026 <span className="mx-2 text-[#0e3b2a]/25">&middot;</span> New Delhi</span>
           </div>
 
-          <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:gap-14 xl:gap-16">
+          <div className="mt-10 grid items-center gap-10 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:gap-14 xl:gap-16">
             <div className="reveal">
               <h2 id="brc-spotlight-title" className="font-heading text-[clamp(2.2rem,4.6vw,4.2rem)] font-medium leading-[1.02] tracking-[-0.035em] text-[var(--ink)]">
                 Celebrating Leadership, Legacy &amp; the Future of Agriculture.
@@ -175,9 +174,20 @@ export default function WhatsNew() {
               </a>
             </div>
 
-            <div className="reveal">
-              <BrcSpotlightGallery images={brcImages} />
-            </div>
+            <figure className="reveal m-0 min-w-0">
+              <div className="relative aspect-[3/2] w-full overflow-hidden rounded-[8px] bg-[#eef1e9]">
+                <Image
+                  src={brcSpotlightImage.src}
+                  alt={brcSpotlightImage.alt}
+                  fill
+                  className="object-contain"
+                  sizes="(max-width: 1024px) 100vw, 55vw"
+                />
+              </div>
+              <figcaption className="py-3.5 font-heading text-[14px] font-semibold text-[#355445]">
+                {brcSpotlightImage.caption}
+              </figcaption>
+            </figure>
           </div>
 
           <div className="mt-12 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 border-t border-[#0e3b2a]/12 pt-8 text-[12px] font-semibold tracking-[0.12em] text-[#5a6f61] uppercase">
@@ -192,48 +202,43 @@ export default function WhatsNew() {
 
       <section className="bg-[#f7faf2] px-6 py-20 md:px-10 md:py-28">
         <div className="mx-auto max-w-[1184px]">
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-start">
-            <div className="reveal">
-              <p className="text-sm font-bold tracking-[0.18em] text-[var(--mid)] uppercase">Featured event</p>
-              <h2 className="mt-5 font-heading text-[clamp(2.1rem,4.5vw,3.8rem)] font-medium leading-[1] tracking-[-0.035em] text-[var(--ink)]">
-                AIM B2B Conclave 2026 &amp;{" "}
-                <span className="brand-gradient-text">Global Agribusiness Forum 2026.</span>
-              </h2>
-              <p className="mt-6 font-heading text-[1.45rem] font-medium leading-tight tracking-[-0.02em] text-[var(--deep)]">
+          <div className="reveal text-left">
+            <p className="text-sm font-bold tracking-[0.18em] text-[var(--mid)] uppercase">Featured event</p>
+            <h2 className="mt-5 font-heading text-[clamp(2.1rem,4.5vw,4.2rem)] font-medium leading-[1.04] tracking-[-0.035em] text-[var(--ink)] text-left">
+              AIM B2B Conclave 2026 &amp;{" "}
+              <span className="mt-1 block brand-gradient-text leading-[1.2]">Global Agribusiness Forum 2026.</span>
+            </h2>
+          </div>
+
+          <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start">
+            <div className="reveal text-left">
+              <p className="font-heading text-[1.45rem] font-medium leading-tight tracking-[-0.02em] text-[var(--deep)] text-left">
                 Platinum Sponsor Spotlight: Dhruv Agritechnologies at AIM B2B Conclave 2026
               </p>
-              <p className="mt-6 text-base leading-relaxed text-[#355445]">
+              <p className="mt-6 text-left text-base leading-relaxed text-[#355445]">
                 At AIM B2B Conclave 2026, Dhruv Agritechnologies Pvt. Ltd. joined as Platinum Sponsor and highlighted
                 its work across research, product development and manufacturing.
               </p>
-              <p className="mt-5 text-base leading-relaxed text-[#355445]">
+              <p className="mt-5 text-left text-base leading-relaxed text-[#355445]">
                 The presentation offered delegates and industry professionals insight into the technologies and development
                 priorities guiding the company&apos;s response to evolving agricultural needs.
               </p>
-              <dl className="mt-8 grid gap-4 sm:grid-cols-3">
-                <div className="rounded-[20px] bg-white p-5">
-                  <dt className="text-[11px] font-bold tracking-[0.16em] text-[var(--mid)] uppercase">Role</dt>
-                  <dd className="mt-2 text-sm font-semibold text-[var(--ink)]">Platinum Sponsor</dd>
+              <dl className="mt-8 grid gap-4 text-left sm:grid-cols-3">
+                <div className="rounded-[20px] bg-white p-5 text-left">
+                  <dt className="text-left text-[11px] font-bold tracking-[0.16em] text-[var(--mid)] uppercase">Role</dt>
+                  <dd className="mt-2 text-left text-sm font-semibold text-[var(--ink)]">Platinum Sponsor</dd>
                 </div>
-                <div className="rounded-[20px] bg-white p-5">
-                  <dt className="text-[11px] font-bold tracking-[0.16em] text-[var(--mid)] uppercase">Focus</dt>
-                  <dd className="mt-2 text-sm font-semibold text-[var(--ink)]">Agro-input innovation</dd>
+                <div className="rounded-[20px] bg-white p-5 text-left">
+                  <dt className="text-left text-[11px] font-bold tracking-[0.16em] text-[var(--mid)] uppercase">Focus</dt>
+                  <dd className="mt-2 text-left text-sm font-semibold text-[var(--ink)]">Agro-input innovation</dd>
                 </div>
-                <div className="rounded-[20px] bg-white p-5">
-                  <dt className="text-[11px] font-bold tracking-[0.16em] text-[var(--mid)] uppercase">Platform</dt>
-                  <dd className="mt-2 text-sm font-semibold text-[var(--ink)]">AIM B2B Conclave 2026</dd>
+                <div className="rounded-[20px] bg-white p-5 text-left">
+                  <dt className="text-left text-[11px] font-bold tracking-[0.16em] text-[var(--mid)] uppercase">Platform</dt>
+                  <dd className="mt-2 text-left text-sm font-semibold text-[var(--ink)]">AIM B2B Conclave 2026</dd>
                 </div>
               </dl>
             </div>
-            <div className="reveal grid gap-4 sm:grid-cols-2">
-              {aimImages.map((image, index) => (
-                <figure key={image.src} className={`overflow-hidden rounded-[24px] bg-white ${index === 0 ? "sm:col-span-2" : ""}`}>
-                  <div className={`relative ${index === 0 ? "h-[280px] md:h-[340px]" : "h-[200px]"}`}>
-                    <Image src={image.src} alt={image.alt} fill className="object-cover" sizes={index === 0 ? "(max-width: 1024px) 100vw, 55vw" : "(max-width: 640px) 100vw, 28vw"} />
-                  </div>
-                </figure>
-              ))}
-            </div>
+            <FeaturedEventCarousel images={aimImages} />
           </div>
         </div>
       </section>
@@ -400,3 +405,4 @@ export default function WhatsNew() {
     </div>
   );
 }
+

@@ -190,7 +190,7 @@ function ProductImageZoom({
         alt={alt}
         fill
         sizes={sizes}
-        className={`${styles.zoomBase} ${imageClassName ?? ""}`}
+        className={`${styles.zoomBase} ${imageClassName ?? ""}`} data-no-zoom
       />
       <span ref={lensRef} className={styles.zoomLens} aria-hidden="true" />
     </span>
@@ -632,6 +632,7 @@ export default function ProductCatalogue() {
     </section>
   );
 }
+
 
 
 

@@ -1,4 +1,4 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 :root {
   --background: #f7faf1;
@@ -65,6 +65,26 @@ h6 {
   color: transparent;
 }
 
+img {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center;
+}
+
+img:hover {
+  transform: scale(1.04);
+}
+
+img[data-no-zoom],
+img[data-no-zoom]:hover {
+  transform: none !important;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  img {
+    transition-duration: 0.01ms;
+  }
+}
 .reveal {
   opacity: 0;
   transform: translateY(60px);
@@ -530,7 +550,27 @@ h6 {
   html {
     scroll-behavior: auto;
   }
-  .reveal {
+  img {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center;
+}
+
+img:hover {
+  transform: scale(1.04);
+}
+
+img[data-no-zoom],
+img[data-no-zoom]:hover {
+  transform: none !important;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  img {
+    transition-duration: 0.01ms;
+  }
+}
+.reveal {
     opacity: 1;
     transform: none;
     transition: none;
@@ -630,3 +670,4 @@ h6 {
   .pc-art::before { transition: none; }
   .pc-card:hover .pc-art::before { transform: none; }
 }
+
