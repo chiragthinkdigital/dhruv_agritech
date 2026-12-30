@@ -117,20 +117,23 @@ export default function WhatsNew() {
         </div>
       </section>
 
-      <section className="bg-[var(--cream)] px-6 py-16 md:px-10 md:py-24" aria-labelledby="brc-spotlight-title">
+      <section className="bg-[#f7faf2] px-6 py-16 md:px-10 md:py-24" aria-labelledby="brc-spotlight-title">
         <div className="mx-auto max-w-[1380px]">
           <div className="reveal flex items-center justify-between gap-6 border-b border-[#0e3b2a]/15 pb-4 text-[12px] font-bold tracking-[0.16em] uppercase">
             <span className="text-[var(--mid)]">Event spotlight</span>
             <span className="text-[#5a6f61]">04 December 2026 <span className="mx-2 text-[#0e3b2a]/25">&middot;</span> New Delhi</span>
           </div>
 
-          <div className="mt-10 grid items-center gap-10 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:gap-14 xl:gap-16">
-            <div className="reveal">
-              <h2 id="brc-spotlight-title" className="font-heading text-[clamp(2.2rem,4.6vw,4.2rem)] font-medium leading-[1.02] tracking-[-0.035em] text-[var(--ink)]">
-                Celebrating Leadership, Legacy &amp; the Future of Agriculture.
-              </h2>
-              <div className="mt-8 h-px w-full bg-[#0e3b2a]/12" aria-hidden="true" />
-              <p className="mt-8 font-heading text-[clamp(1.5rem,2.2vw,2.1rem)] font-medium leading-[1.28] tracking-[-0.02em] text-[var(--deep)]">
+          <div className="reveal mt-10 text-left">
+            <h2 id="brc-spotlight-title" className="font-heading text-[clamp(2.1rem,4.5vw,4.2rem)] font-medium leading-[1.04] tracking-[-0.035em] text-[var(--ink)] text-left">
+              Celebrating Leadership, Legacy &amp;{" "}
+              <span className="mt-1 block brand-gradient-text leading-[1.2]">the Future of Agriculture.</span>
+            </h2>
+          </div>
+
+          <div className="mt-10 grid items-start gap-10 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:gap-14 xl:gap-16">
+            <div className="reveal text-left">
+              <p className="font-heading text-[clamp(1.5rem,2.2vw,2.1rem)] font-medium leading-[1.28] tracking-[-0.02em] text-[var(--deep)]">
                 Dhruv at the 4th BRAND R.Comm Agriculture Summit &amp; Awards 2026
               </p>
               <div className="mt-8 space-y-6 text-[17px] leading-[1.85] text-[#355445]">

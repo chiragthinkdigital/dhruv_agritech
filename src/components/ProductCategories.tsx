@@ -112,7 +112,7 @@ function ArrowUpRightIcon(props: IconProps) {
 const categories: Category[] = [
   { name: "Micronutrient Fertilisers", href: "/products?category=Micronutrient%20Fertilisers", image: "/images/Micronutrient%20Fertilisers.jpg", Icon: FlaskConicalIcon },
   { name: "Beneficial Elemental Fertiliser", href: "/products?category=Beneficial%20Elemental%20Fertiliser", image: "/images/Beneficial%20Elemental%20Fertiliser.jpg", Icon: SproutIcon },
-  { name: "Speciality NPK and Micronutrient Fertilizer", href: "/products?category=Speciality%20NPK%20and%20Micronutrient%20Fertilizer", image: "/images/Speciality%20NPK%20and%20Micronutrient%20Fertilizer.jpg", Icon: LayersIcon },
+  { name: "Speciality NPK and Micronutrient Fertilizer", href: "/products?category=Speciality%20NPK%20and%20Micronutrient%20Fertilizer1", image: "/images/Speciality%20NPK%20and%20Micronutrient%20Fertilizer1.jpg", Icon: LayersIcon },
   { name: "Nutrient Based Plant Protector", href: "/products?category=Nutrient%20Based%20Plant%20Protector", image: "/images/Nutrient%20Based%20Plant%20Protector.jpg", Icon: ShieldCheckIcon },
   { name: "Biostimulant Series", href: "/products?category=Biostimulant%20Series", image: "/images/Biostimulant%20Series.jpg", Icon: Flower2Icon },
   { name: "Biofertilizers", href: "/products?category=Biofertilizers", image: "/images/Biofertilizers.jpg", Icon: LeafIcon },
