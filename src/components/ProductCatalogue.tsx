@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
@@ -107,6 +107,96 @@ function CloseIcon() {
   );
 }
 
+function ProductImageZoom({
+  src,
+  alt,
+  sizes,
+  imageClassName,
+}: {
+  src: string;
+  alt: string;
+  sizes: string;
+  imageClassName?: string;
+}) {
+  const wrapRef = useRef<HTMLSpanElement>(null);
+  const lensRef = useRef<HTMLSpanElement>(null);
+  const imgRef = useRef<HTMLImageElement>(null);
+  const [active, setActive] = useState(false);
+
+  const canZoom = () =>
+    typeof window !== "undefined" &&
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const hide = () => setActive(false);
+
+  const move = (event: MouseEvent<HTMLSpanElement>) => {
+    const wrap = wrapRef.current;
+    const lens = lensRef.current;
+    const img = imgRef.current;
+    if (!wrap || !lens || !img || !canZoom()) return;
+
+    const rect = wrap.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    const naturalW = img.naturalWidth || rect.width;
+    const naturalH = img.naturalHeight || rect.height;
+    const scale = Math.min(rect.width / naturalW, rect.height / naturalH);
+    const drawW = naturalW * scale;
+    const drawH = naturalH * scale;
+    const offsetX = (rect.width - drawW) / 2;
+    const offsetY = (rect.height - drawH) / 2;
+
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    if (x < offsetX || x > offsetX + drawW || y < offsetY || y > offsetY + drawH) {
+      hide();
+      return;
+    }
+
+    const lensW = lens.offsetWidth;
+    const lensH = lens.offsetHeight;
+    const halfW = lensW / 2;
+    const halfH = lensH / 2;
+    const lensLeft = Math.min(Math.max(x - halfW, 0), rect.width - lensW);
+    const lensTop = Math.min(Math.max(y - halfH, 0), rect.height - lensH);
+    const zoom = 2;
+    const bgW = drawW * zoom;
+    const bgH = drawH * zoom;
+    const imgX = x - offsetX;
+    const imgY = y - offsetY;
+    const bgX = offsetX + imgX * zoom - lensW / 2;
+    const bgY = offsetY + imgY * zoom - lensH / 2;
+
+    lens.style.left = `${lensLeft}px`;
+    lens.style.top = `${lensTop}px`;
+    lens.style.backgroundImage = `url("${src}")`;
+    lens.style.backgroundSize = `${bgW}px ${bgH}px`;
+    lens.style.backgroundPosition = `${offsetX * zoom - bgX}px ${offsetY * zoom - bgY}px`;
+    setActive(true);
+  };
+
+  return (
+    <span
+      ref={wrapRef}
+      className={`${styles.zoom} ${active ? styles.zoomActive : ""}`}
+      onMouseEnter={move}
+      onMouseMove={move}
+      onMouseLeave={hide}
+    >
+      <Image
+        ref={imgRef}
+        src={src}
+        alt={alt}
+        fill
+        sizes={sizes}
+        className={`${styles.zoomBase} ${imageClassName ?? ""}`}
+      />
+      <span ref={lensRef} className={styles.zoomLens} aria-hidden="true" />
+    </span>
+  );
+}
+
 function ProductCard({
   product,
   onSelect,
@@ -200,22 +290,21 @@ function ProductDialog({
       onClick={onDialogClick}
     >
       {product ? (
-        <div className="grid max-h-[min(740px,calc(100vh-2rem))] min-h-0 overflow-hidden md:grid-cols-[0.9fr_1.1fr]">
-          <div className="relative min-h-[240px] bg-white md:min-h-0">
-            <Image
+        <div className={styles.content}>
+          <div className={styles.media}>
+            <ProductImageZoom
               src={product.image}
               alt={`Dhruv product packaging: ${product.displayName}`}
-              fill
               sizes="(max-width: 768px) 100vw, 45vw"
-              className="object-contain p-8 md:p-12"
+              imageClassName={styles.mediaImage}
             />
           </div>
-          <div className="min-h-0 overflow-y-auto p-6 pb-8 md:p-10">
+          <div className={styles.copy}>
             <button
               type="button"
               onClick={() => dialogRef.current?.close()}
               aria-label="Close product information"
-              className="absolute right-4 top-4 z-10 grid h-10 w-10 place-items-center rounded-full border border-[#0e3b2a]/15 bg-white text-[var(--ink)] transition-colors hover:bg-[var(--deep)] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mid)]"
+              className={styles.close}
             >
               <CloseIcon />
             </button>
@@ -242,7 +331,7 @@ function ProductDialog({
                 {product.benefits.map((benefit) => (
                   <li key={benefit} className="flex gap-2">
                     <span aria-hidden="true" className="text-[var(--mid)]">
-                      •
+                      â€¢
                     </span>
                     {benefit}
                   </li>
@@ -543,3 +632,8 @@ export default function ProductCatalogue() {
     </section>
   );
 }
+
+
+
+
+
