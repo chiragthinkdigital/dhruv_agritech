@@ -133,7 +133,7 @@ function CrestIcon({ name }: { name: IconName }) {
   }
 
   return (
-    <svg x="40" y="48" width="48" height="48" viewBox="0 0 24 24" {...common}>
+    <svg width="48" height="48" viewBox="0 0 24 24" {...common}>
       {body}
     </svg>
   );
@@ -155,17 +155,9 @@ export default function Certifications() {
               rel="noopener noreferrer"
               className="certs-item reveal"
             >
-              <svg className="certs-shield" viewBox="0 0 128 152" aria-hidden="true">
-                <path
-                  className="certs-shield-body"
-                  d="M64 6C84 24 108 28 120 30 118 86 100 126 64 148 28 126 10 86 8 30 20 28 44 24 64 6Z"
-                />
-                <path
-                  className="certs-shield-border"
-                  d="M64 15C82 31 102 35 112 37 110 84 94 118 64 138 34 118 18 84 16 37 26 35 46 31 64 15Z"
-                />
+              <div className="certs-arch" aria-hidden="true">
                 <CrestIcon name={cert.icon} />
-              </svg>
+              </div>
               <span className="certs-name">{cert.title}</span>
               <span className="certs-note">{cert.note}</span>
             </a>
@@ -182,23 +174,20 @@ const css = `
 .certs-heading{margin:0 0 44px;text-align:left;font-size:clamp(28px,3.4vw,44px);font-weight:700;line-height:1.15;letter-spacing:-0.02em;color:#0e2a1b}
 .certs-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:20px;align-items:start}
 .certs-item{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:10px 6px;border-radius:12px;color:inherit;text-decoration:none}
-.certs-shield{display:block;width:128px;max-width:100%;height:auto}
-.certs-shield-body{fill:#0e2a1b;transition:fill .2s ease}
-.certs-shield-border{fill:none;stroke:#b5e37a;stroke-width:1.5}
+.certs-arch{display:flex;align-items:center;justify-content:center;width:108px;height:136px;flex:none;border-radius:54px 54px 14px 14px;background:linear-gradient(160deg,#8cc63f,#1f7a4d 55%,#0f3d27);transition:transform .2s ease}
 .certs-name{font-size:16px;font-weight:700;line-height:1.3;color:#0e2a1b}
 .certs-note{font-size:13px;font-weight:400;line-height:1.4;color:#6b8070}
-.certs-item:hover .certs-shield-body,.certs-item:focus-visible .certs-shield-body{fill:#2f6b35}
+.certs-item:hover .certs-arch,.certs-item:focus-visible .certs-arch{transform:translateY(-2px)}
 .certs-item:hover .certs-name,.certs-item:focus-visible .certs-name{text-decoration:underline;text-underline-offset:4px}
 .certs-item:focus-visible{outline:3px solid #2f6b35;outline-offset:4px}
 @media (max-width:1100px){
-.certs-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.certs-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 16px}
 }
 @media (max-width:640px){
-.certs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.certs-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
 .certs-wrap{padding:48px 18px 56px}
-.certs-shield{width:112px}
 }
 @media (prefers-reduced-motion:reduce){
-.certs-shield-body{transition:none}
+.certs-arch{transition:none}
 }
 `;
